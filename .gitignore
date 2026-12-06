@@ -1,0 +1,10 @@
+*.olean
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+__pycache__/
+.pytest_cache/
+*.png

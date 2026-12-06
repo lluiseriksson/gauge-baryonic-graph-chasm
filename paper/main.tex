@@ -1,0 +1,805 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Og}{\mathrm{O}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\mult}{\operatorname{mult}}
+
+\title{\bfseries Baryonic Cycle Expansions, Symplectic Sum-of-Squares Obstructions, and the Non-Abelian Forest Dichotomy for Gauge-Averaged Graph Characteristic Polynomials}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+For any positively edge-weighted simple graph $G=(V,E,a)$ on $n$ vertices ($a_e>0$, $w_e:=a_e^2$), any real diagonal potential $D=\diag(d_1,\dots,d_n)$ (covering both adjacency matrices $D=0$ and connection Laplacians $D=\deg$), and any compact Lie subgroup $\Gamma\le \U(k)$, define the gauge-averaged characteristic polynomial
+\[
+  \Phi_G^{\Gamma}(x;D) := \E_{\{U_e\sim \mathrm{Haar}(\Gamma)\}_{e\in E}}\!\left[\det\!\left(x I_{nk} - D\otimes I_k - A_G^{\{U_e\}}\right)\right],
+\]
+where $(A_G^{\{U_e\}})_{uv} = a_e U_e$ and $(A_G^{\{U_e\}})_{vu} = a_e U_e^*$. While Heilmann--Lieb, Godsil--Gutman, and Hall--Puder--Sawin guarantee unconditional real-rootedness for $\Gamma=\{\pm 1\}$ and $\Gamma=\U(k)$, passing to the remaining classical compact Lie groups uncovers a sharp algebraic chasm. Across all five classical families $\Gamma\in\{\U(k),\Og(k),\SU(k),\SO(k),\Sp(m)\}$, we prove five main results:
+(1)~Via Berezin--Grassmann integration and Weyl invariant theory, $\Phi_G^{\Og(k)}(x;D)\equiv \Phi_G^{\U(k)}(x;D)$ identically for all $(G,a,D,k)$ (hence $\Og(k)$ is unconditionally real-rooted), whereas $\SU(k)$ and $\SO(k)$ satisfy a unified \emph{Generalized Baryonic Sachs Expansion} $\Phi_G^{(k;\,\alpha)}(x;D)$ over vertex-disjoint cycle packings with $\alpha(\U(k))=\alpha(\Og(k))=0$, $\alpha(\SU(k))=2$, and $\alpha(\SO(k))=k+1$ (from Jacobi--Laplace complementary-minor duality).
+(2)~On any unweighted cycle $C_\ell$ ($\ell\ge 3$) with $z=2T_\ell(x/2)=\mu_{C_\ell}(x)$, the five cycle symbols are $P_k^{\U(k)}=P_k^{\Og(k)}=U_k(z/2)$, $P_k^{\SU(k)}=U_k(z/2)+2(-1)^k$ (with universal \emph{baryonic forbidden spectral gap} $(-\sqrt{3},+\sqrt{3})$ free of real roots for all $k\ge 2$, exact real-root count $4\lfloor(k+4)/12\rfloor$ for even $k\ge 2$ and $2\lfloor(k-3)/6\rfloor+1$ for odd $k\ge 3$, and asymptotic real fraction $1/3$), $P_k^{\SO(k)}=U_k(z/2)+(k+1)(-1)^k$ ($0$ real roots for even $k\ge 2$, $1$ at $z=2$ for odd $k\ge 1$), and, via Andr\'eief's identity and the matrix determinant lemma, the compact symplectic sum-of-squares law
+\[
+  P_{2m}^{\Sp(m)}(z) = \det\!\bigl((zI_m-J_m)^2 + e_m e_m^T\bigr) = \sum_{r=0}^{m} U_r(z/2)^2 \ge 1 \qquad (\forall\, z\in\R,\; m\ge 1),
+\]
+forcing zero real roots on every cycle for every $m\ge 1$.
+(3)~At $k=2$, M\"obius cycle-packing inversion gives $\Phi_G^{(2;\,\alpha)}(x;D) = \sum_{\mathcal{C}} (\alpha-1)^{|\mathcal{C}|} w(\mathcal{C})\,\mu_{G\setminus V(\mathcal{C})}(x;D)^2$, yielding the exact real-root count $2\deg\gcd_{\mathcal{C}}\mu_{G\setminus V(\mathcal{C})}(\cdot;D)$ for every $\alpha>1$ ($\SU(2),\SO(2)$) and the \emph{All-Graphs Non-Abelian Forest Dichotomy}: $\Phi_G^{\Gamma}(x;D)$ is real-rooted iff $G$ is a forest, and has zero real roots whenever $G$ admits a $2$-factor.
+(4)~Every positively weighted unicyclic graph with arbitrary $D$ is real-rooted on $\alpha\in[-3,1]$ via a magnetic Hermitian factorization, while negative-$\alpha$ real-rootedness fails at $\beta_1\ge 2$ ($\Phi_{K_4}^{(2;\,-2)}$: $4/8$ real; $\Phi_{K_6}^{(2;\,-1)}$: $8/12$ real).
+(5)~The $24$-element binary tetrahedral group $2T\subset\SU(2)$ (regular $24$-cell) is a spherical $5$-design on $S^3$ integrating $\Phi_G^{\SU(2)}(x;D)$ with $100\%$ exactness over $\Q(i)$. All algebraic, Chebyshev, symplectic SOS, M\"obius, root-count, and $24$-cell theorems are formally verified in standalone Lean~4.36.0 ($36$ theorems, zero Mathlib, zero \texttt{sorry}, core axioms only) and an AST-audited zero-float SymPy suite.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+The interplay between characteristic polynomials of random signed or unitary lifts of a finite graph and the geometry of real-rooted polynomials lies at the heart of modern algebraic combinatorics and spectral graph theory. In their seminal theorem on monomer--dimer systems, Heilmann and Lieb~\cite{HeilmannLieb1972} proved that the matching polynomial $\mu_G(x)$ of any positively weighted graph has only real roots. Godsil and Gutman~\cite{GodsilGutman1981} subsequently discovered that $\mu_G(x)$ equals the expectation of the characteristic polynomial $\det(xI_n - A_G^{\{\sigma_e\}})$ averaged over independent uniform edge signs $\sigma_e\in\{\pm 1\} = \Og(1)$. This identity became the combinatorial backbone of the interlacing-families proof of bipartite Ramanujan graphs of all degrees by Marcus, Spielman, and Srivastava~\cite{MarcusSpielmanSrivastava2015}.
+
+In a landmark generalization, Hall, Puder, and Sawin~\cite{HallPuderSawin2018} replaced $\{\pm 1\}$ by higher-dimensional matrix lifts and showed, via Borcea--Br\"and\'en stability theory~\cite{BorceaBranden2009}, that averaging $\det(xI_{nk} - A_G^{\{U_e\}})$ over independent Haar-random unitary matrices $U_e\sim \mathrm{Haar}(\U(k))$ yields a real-rooted polynomial for every finite graph $G$ and every rank $k\ge 1$. Yet a fundamental structural question remained completely unexplored:
+\begin{quote}
+\emph{What happens to the expected characteristic polynomial and its real-rootedness when the edge holonomies $U_e$ are drawn independently from the other classical compact Lie groups---$\Og(k)$, $\SU(k)$, $\SO(k)$, and the compact symplectic group $\Sp(m)=\mathrm{USp}(2m)$?}
+\end{quote}
+
+From the perspective of lattice gauge theory, this question is immediate. In the strong-coupling monomer--dimer--baryon expansion of lattice quantum chromodynamics (Rossi and Wolff~\cite{RossiWolff1984}), passing from the unitary gauge group $\U(k)$ to the special unitary group $\SU(k)$ introduces color-singlet \emph{baryonic loops} generated by the invariant Levi-Civita tensor $\det(U)=1$. Here we fuse Berezin--Grassmann integration~\cite{Berezin1966} and classical invariant theory~\cite{Weyl1939} with Sachs's cycle expansion~\cite{Sachs1964}, Andr\'eief determinantal identities~\cite{Andreief1883,Forrester2010}, and spherical designs~\cite{DelsarteGoethalsSeidel1977} to obtain a complete structural theory across all five classical compact Lie group families.
+
+\begin{definition}[Gauge-averaged graph characteristic polynomial]\label{def:phi}
+Let $G=(V,E,a)$ be a finite simple graph on $n=|V|$ vertices equipped with strictly positive linear edge weights $a_e>0$ (and squared weights $w_e:=a_e^2$) for each undirected edge $e=\{u,v\}\in E$, and let $D=\diag(d_1,\dots,d_n)\in\R^{n\times n}$ be any real diagonal vertex potential. Fix a compact Lie subgroup $\Gamma\le\U(k)$ (for $\Sp(m)=\mathrm{USp}(2m)$, the representation dimension is $k=2m$). Choosing an arbitrary orientation of each edge $e=(u,v)\in E$ and independent Haar-random matrices $\{U_e\}_{e\in E}\subset\Gamma$, define the $nk\times nk$ Hermitian block matrix $A_G^{\{U_e\}}$ by
+\[
+  \bigl(A_G^{\{U_e\}}\bigr)_{u,v} = a_e U_e, \qquad \bigl(A_G^{\{U_e\}}\bigr)_{v,u} = a_e U_e^*,
+\]
+and zero on non-adjacent vertex pairs. The \emph{$\Gamma$-averaged graph characteristic polynomial} is
+\begin{equation}\label{eq:def-phi}
+  \Phi_G^{\Gamma}(x;D) := \E_{\{U_e\sim\mathrm{Haar}(\Gamma)\}_{e\in E}}\!\left[\det\!\left(xI_{nk} - D\otimes I_k - A_G^{\{U_e\}}\right)\right].
+\end{equation}
+Because Haar measure on $\Gamma$ is invariant under inversion $U\mapsto U^*$, $\Phi_G^{\Gamma}(x;D)$ is independent of the choice of edge orientations, is monic of degree $nk$ with real coefficients, and encompasses both weighted adjacency operators ($D=0$) and weighted connection Laplacians ($D=\diag(\sum_{v\sim u} a_{uv}^2)$ or $D=\deg$). We write $\Phi_G^\Gamma(x):=\Phi_G^\Gamma(x;0)$ and denote the weighted matching polynomial with vertex potential $D$ by
+\[
+  \mu_G(x;D) := \sum_{M\in\mathcal{M}(G)} (-1)^{|M|} \left(\prod_{e\in M} w_e\right) \prod_{v\notin V(M)} (x - d_v),
+\]
+where $\mathcal{M}(G)$ is the set of all matchings of $G$.
+\end{definition}
+
+For any simple cycle $C$ of $G$, write $a(C):=\prod_{e\in E(C)} a_e$ and $w(C):=a(C)^2 = \prod_{e\in E(C)} w_e$. Let $\mathcal{P}_{\mathrm{cyc}}(G)$ denote the set of all vertex-disjoint packings $\mathcal{C}=\{C_1,\dots,C_r\}$ of undirected simple cycles of $G$ (including $\mathcal{C}=\emptyset$ with $r=0$), with $V(\mathcal{C}):=\bigcup_{j=1}^r V(C_j)$, $a(\mathcal{C}):=\prod_{j=1}^r a(C_j)$, and $w(\mathcal{C}):=a(\mathcal{C})^2$.
+
+\begin{definition}[Generalized Baryonic Sachs family]\label{def:baryonic}
+For any integer $k\ge 1$ and scalar parameter $\alpha\in\R$, define the one-parameter \emph{baryonic Sachs polynomial}
+\begin{equation}\label{eq:baryonic-sachs}
+  \Phi_G^{(k;\,\alpha)}(x;D) := \sum_{\mathcal{C}\in\mathcal{P}_{\mathrm{cyc}}(G)} \left(\prod_{C\in\mathcal{C}} \alpha (-1)^k a(C)^k\right) \Phi_{G\setminus V(\mathcal{C})}^{\U(k)}\!\left(x; D\big|_{G\setminus V(\mathcal{C})}\right),
+\end{equation}
+with the convention $\Phi_\emptyset^{\U(k)}(x;\emptyset) \equiv 1$. Note that for $k=1$ and $\alpha=2$ (since $\Phi_H^{\U(1)}=\mu_H$ by Godsil--Gutman~\cite{GodsilGutman1981} and $\mathrm{U}(1)\cong S^1$), equation~\eqref{eq:baryonic-sachs} reduces identically to the classical Sachs cycle expansion of $\det(xI_n - D - A_G)$~\cite{Sachs1964}.
+\end{definition}
+
+Our five main theorems---summarized across all five classical compact Lie groups in Table~\ref{tab:five-groups}---establish a striking structural dichotomy between the real-rooted meson groups ($\U(k)$ and $\Og(k)$) and the determinant-constrained or symplectic groups ($\SU(k)$, $\SO(k)$, and $\Sp(m)$):
+
+\begin{enumerate}
+  \item \textbf{Theorem~\ref{thm:baryonic-sachs} ($\Og(k)\equiv\U(k)$ Equivalence \& Generalized Baryonic Sachs Expansion):} For every $(G,a,D)$ and every $k\ge 1$, $\Phi_G^{\Og(k)}(x;D) \equiv \Phi_G^{\U(k)}(x;D)$ identically (hence $\Og(k)$ is unconditionally real-rooted), while $\Phi_G^{\SU(k)}(x;D) = \Phi_G^{(k;\,2)}(x;D)$ and $\Phi_G^{\SO(k)}(x;D) = \Phi_G^{(k;\,k+1)}(x;D)$.
+  \item \textbf{Theorem~\ref{thm:cycle-symbols} (Five-Group Cycle Symbols, Exact $\SU(k)$ Root-Count Law \& Symplectic SOS Obstruction):} On any unweighted cycle $C_\ell$ ($\ell\ge 3$) with $z=2T_\ell(x/2)=\mu_{C_\ell}(x)$, $\Phi_{C_\ell}^{\Gamma}(x)=P_k^{\Gamma}(z)$ where $P_k^{\U(k)}=P_k^{\Og(k)}=U_k(z/2)$, $P_k^{\SU(k)}=U_k(z/2)+2(-1)^k$ has an empty central forbidden gap $(-\sqrt{3},+\sqrt{3})$ and exact real-root count $4\lfloor(k+4)/12\rfloor$ (even $k\ge 2$) or $2\lfloor(k-3)/6\rfloor+1$ (odd $k\ge 3$), $P_k^{\SO(k)}=U_k(z/2)+(k+1)(-1)^k$ has $0$ or $1$ real root, and $P_{2m}^{\Sp(m)}(z) = \sum_{r=0}^m U_r(z/2)^2 \ge 1$ has zero real roots for every $m\ge 1$.
+  \item \textbf{Theorem~\ref{thm:forest-dichotomy} ($k=2$ Cycle-Packing M\"obius Identity, SOS Representation \& All-Graphs Forest Dichotomy):} For every $(G,a,D,\alpha)$, $\Phi_G^{(2;\,\alpha)}(x;D)$ equals $\sum_{\mathcal{C}}(\alpha-1)^{|\mathcal{C}|}w(\mathcal{C})\,\mu_{G\setminus V(\mathcal{C})}(x;D)^2$. For every $\alpha>1$ (in particular $\SU(2)$ and $\SO(2)$), $\#_{\R}(\Phi_G^{(2;\,\alpha)}) = 2\deg\gcd_{\mathcal{C}}\mu_{G\setminus V(\mathcal{C})}$, so $\Phi_G^{\Gamma}(x;D)$ is real-rooted if and only if $G$ is a forest, and has zero real roots whenever $G$ contains a $2$-factor.
+  \item \textbf{Theorem~\ref{thm:unicyclic-window} (Unicyclic Window $[-3,1]$ \& Negative-$\alpha$ Breakdown):} Every positively weighted unicyclic graph with arbitrary $D$ is real-rooted for all $\alpha\in[-3,1]$ via an exact magnetic Hermitian factorization; beyond $\beta_1=1$, negative-$\alpha$ real-rootedness fails ($\Phi_{K_4}^{(2;\,-2)}$ has $4/8$ real roots; $\Phi_{K_6}^{(2;\,-1)}$ has $8/12$).
+  \item \textbf{Theorem~\ref{thm:24cell} (Exact Rational Spherical $5$-Design Quadrature):} The $24$-element binary tetrahedral group $2T\subset\SU(2)$ (regular $24$-cell), $\{1,i\}\cdot 2T\subset\U(2)$, $C_4\subset\SO(2)$, and $D_4\subset\Og(2)$ integrate $\Phi_G^{\Gamma}(x;D)$ with $100\%$ exactness over $\Q(i)$ and $\Q$.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Exact structural classification of gauge-averaged characteristic polynomials $\Phi_G^{\Gamma}(x;D)$ across all five classical compact Lie group families. Here $z=2T_\ell(x/2)=\mu_{C_\ell}(x)$ on any unweighted cycle $C_\ell$ ($\ell\ge 3$), and real roots are counted with multiplicity.}
+\label{tab:five-groups}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcllll@{}}
+\toprule
+$\Gamma$ & Dim. & $\alpha$ & Cycle symbol $P^{\Gamma}(z)$ & Real roots of $P^{\Gamma}(z)$ & Real-rooted graphs \\
+\midrule
+$\U(k)$ & $k$ & $0$ & $U_k(z/2)$ & $k$ (all in $(-2,2)$) & All graphs~\cite{HallPuderSawin2018} \\
+$\Og(k)$ & $k$ & $0$ & $U_k(z/2)$ & $k$ (all in $(-2,2)$) & All graphs (Thm.~\ref{thm:baryonic-sachs}) \\
+$\SU(k)$ & $k$ & $2$ & $U_k(z/2)+2(-1)^k$ & $4\lfloor\frac{k+4}{12}\rfloor$ (ev.); $2\lfloor\frac{k-3}{6}\rfloor\!+\!1$ (odd) & Forests, $k\!=\!2$ (Thm.~\ref{thm:forest-dichotomy}) \\
+$\SO(k)$ & $k$ & $k\!+\!1$ & $U_k(z/2)+(k\!+\!1)(-1)^k$ & $0$ (ev.\ $k\!\ge\!2$); $1$ at $z\!=\!2$ (odd) & Forests, $k\!=\!2$ (Thm.~\ref{thm:forest-dichotomy}) \\
+$\Sp(m)$ & $2m$ & --- & $\sum_{r=0}^m U_r(z/2)^2 \ge 1$ & $0$ for every $m\ge 1$ & Fails cycles (Thm.~\ref{thm:cycle-symbols}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Berezin--Grassmann Integration and the Generalized Baryonic Sachs Expansion}
+
+To evaluate $\Phi_G^{\Gamma}(x;D)$ for arbitrary graphs $G$, arbitrary positive edge weights $a_e$, and arbitrary real diagonal potentials $D$, we pass to the Berezin--Grassmann representation of the determinant~\cite{Berezin1966}. At each vertex $v\in V$, introduce $2k$ independent anticommuting Grassmann generators $\bar{\psi}_{v,1},\dots,\bar{\psi}_{v,k}$ and $\psi_{v,1},\dots,\psi_{v,k}$. By the standard Gaussian Berezin integral,
+\begin{equation}\label{eq:berezin-master}
+  \begin{aligned}
+  \det\!\left(xI_{nk}-D\otimes I_k-A_G^{\{U_e\}}\right)
+  &= \int \left(\prod_{v\in V}\prod_{c=1}^k d\bar{\psi}_{v,c}\, d\psi_{v,c}\right)
+  \left(\prod_{v\in V} e^{(x-d_v)\,\bar{\psi}_v\cdot \psi_v}\right)\\
+  &\qquad\qquad\times \prod_{e=(u,v)\in E} \exp\!\bigl(-a_e(\bar{\psi}_u^T U_e \psi_v + \bar{\psi}_v^T U_e^* \psi_u)\bigr),
+  \end{aligned}
+\end{equation}
+where $\bar{\psi}_v\cdot\psi_v := \sum_{c=1}^k \bar{\psi}_{v,c}\psi_{v,c}$. Since the link matrices $\{U_e\}_{e\in E}$ are independent, expectation over $\mathrm{Haar}(\Gamma)^{\otimes E}$ factorizes \emph{edge by edge} inside the Berezin integral:
+\begin{equation}\label{eq:one-link}
+  \Phi_G^{\Gamma}(x;D) = \int \mathcal{D}(\bar{\psi},\psi) \left(\prod_{v\in V} e^{(x-d_v)\,\bar{\psi}_v\cdot \psi_v}\right) \prod_{e=(u,v)\in E} Z_e^{\Gamma}(a_e;\, \bar{\psi}_u,\psi_u,\bar{\psi}_v,\psi_v),
+\end{equation}
+where the \emph{one-link Grassmann kernel} is
+\begin{equation}\label{eq:link-kernel}
+  Z_e^{\Gamma}(a;\, \bar{\psi}_u,\psi_u,\bar{\psi}_v,\psi_v)
+  := \E_{U\sim\mathrm{Haar}(\Gamma)}\!\left[\exp\!\bigl(-a\,\bar{\psi}_u^T U\psi_v\bigr)\exp\!\bigl(-a\,\bar{\psi}_v^T U^*\psi_u\bigr)\right].
+\end{equation}
+Expanding the two exponentials via the Cauchy--Binet Grassmann identity gives
+\begin{equation}\label{eq:cauchy-binet-grassmann}
+  \exp\!\bigl(-a\,\bar{\psi}_u^T U\psi_v\bigr)
+  = \sum_{r=0}^k (-a)^r \sum_{\substack{A,B\subseteq [k] \\ |A|=|B|=r}} \det(U[A,B])\, \bar{\psi}_{u,A}\,\psi_{v,B},
+\end{equation}
+where $[k]:=\{1,\dots,k\}$, $\bar{\psi}_{u,A}\,\psi_{v,B} := \prod_{j=1}^r \bar{\psi}_{u,a_j}\psi_{v,b_j}$ for $A=\{a_1<\dots<a_r\}$ and $B=\{b_1<\dots<b_r\}$, and $U[A,B]$ is the $r\times r$ submatrix with row set $A$ and column set $B$. Consequently, the entire one-link kernel~\eqref{eq:link-kernel} is determined by the exact Haar minor expectations
+\begin{equation}\label{eq:minor-table}
+  M^{\Gamma}_{A,B;\,A',B'} := \E_{U\sim\mathrm{Haar}(\Gamma)}\!\left[\det(U[A,B])\,\det(U^*[B',A'])\right],
+\end{equation}
+with $|A|=|B|=r_1\in\{0,\dots,k\}$ and $|A'|=|B'|=r_2\in\{0,\dots,k\}$.
+
+\begin{lemma}[Exact one-link minor expectations for $\U(k)$, $\Og(k)$, $\SU(k)$, and $\SO(k)$]\label{lem:one-link}
+Let $k\ge 1$ and $A,B,A',B'\subseteq[k]$ with $|A|=|B|=r_1$ and $|A'|=|B'|=r_2$.
+\begin{enumerate}
+  \item[\emph{(i)}] For $\Gamma\in\{\U(k),\Og(k)\}$,
+  \begin{equation}\label{eq:minor-u-o}
+    M^{\Gamma}_{A,B;\,A',B'} = \frac{1}{\binom{k}{r_1}}\,\delta_{r_1,r_2}\,\delta_{A,A'}\,\delta_{B,B'}.
+  \end{equation}
+  \item[\emph{(ii)}] For $\Gamma=\SU(k)$ ($k\ge 2$), $M^{\SU(k)}_{A,B;\,A',B'}$ equals~\eqref{eq:minor-u-o} plus the two baryonic extreme blocks $(r_1,r_2)=(k,0)$ and $(r_1,r_2)=(0,k)$, each taking value $1$ (since $\det(U)=\det(U^*)=1$).
+  \item[\emph{(iii)}] For $\Gamma=\SO(k)$ ($k\ge 2$), $M^{\SO(k)}_{A,B;\,A',B'}$ equals~\eqref{eq:minor-u-o} plus the $k+1$ complementary-minor baryonic blocks $r_1+r_2=k$, $A'=A^c:=[k]\setminus A$, $B'=B^c:=[k]\setminus B$, where
+  \begin{equation}\label{eq:minor-so}
+    M^{\SO(k)}_{A,B;\,A^c,B^c} = \frac{(-1)^{\Sigma A + \Sigma B}}{\binom{k}{r_1}}, \qquad \Sigma A := \sum_{i\in A} i.
+  \end{equation}
+  (When $k$ is even and $r_1=r_2=k/2$, the diagonal case $(A',B')=(A,B)$ and complementary case $(A',B')=(A^c,B^c)$ are disjoint because $A\neq A^c$.)
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any compact subgroup $\Gamma\le\U(k)$, $\det(U[A,B])$ is the $(A,B)$-matrix coefficient of the $r_1$-th exterior power representation $\bigwedge^{r_1}(\C^k)$ of $\Gamma$, and $\det(U^*[B',A'])=\overline{\det(U[A',B'])}$.
+\begin{enumerate}
+  \item[(i)] For $\Gamma=\U(k)$, the representations $\bigwedge^r(\C^k)$ ($0\le r\le k$) are pairwise non-isomorphic and irreducible of dimension $\binom{k}{r}$; Schur orthogonality immediately yields~\eqref{eq:minor-u-o}. For $\Gamma=\Og(k)$, the complexified exterior powers $\bigwedge^r(\C^k)$ remain pairwise non-isomorphic and irreducible for all $0\le r\le k$ (the reflection $R=\diag(-1,1,\dots,1)\in\Og(k)$ distinguishes $\bigwedge^r$ from $\bigwedge^{k-r}$ via the action of $\det$ on Hodge duality, and for $r=k/2$ it swaps the two self-dual/anti-self-dual $\SO(k)$-irreducibles $\bigwedge^{k/2}_\pm$, making $\bigwedge^{k/2}$ irreducible under $\Og(k)$; see~\cite{Weyl1939,Bump2013}). Hence Schur orthogonality gives the \emph{exact same} matrix~\eqref{eq:minor-u-o} for $\Og(k)$ as for $\U(k)$.
+  \item[(ii)] Restricting from $\U(k)$ to $\SU(k)$, the irreducibles $\bigwedge^r(\C^k)$ remain irreducible and pairwise non-isomorphic except for the trivial identification $\bigwedge^k(\C^k)\cong\bigwedge^0(\C^k)$ via $\det(U)=1$. Thus Schur orthogonality adds precisely the $(k,0)$ and $(0,k)$ pairings, each equal to $1$.
+  \item[(iii)] For $U\in\SO(k)$, $U$ is real orthogonal with $\det(U)=1$, so $U^*=U^T$ and $\det(U^*[B',A'])=\det(U[A',B'])$. Moreover, the classical Jacobi--Laplace complementary-minor identity states that for every $U\in\SO(k)$ and every $A,B\subseteq[k]$ of size $r_1$,
+  \[
+    \det(U[A^c, B^c]) = (-1)^{\Sigma A + \Sigma B} \det(U)\,\det(U[A,B]) = (-1)^{\Sigma A + \Sigma B}\,\det(U[A,B]).
+  \]
+  Consequently, $\E_{\SO(k)}[\det(U[A,B])\det(U[A',B'])]$ is obtained from the $\Og(k)$ integral by noting that $\Og(k)=\SO(k)\sqcup R\,\SO(k)$ where $R=\diag(-1,1,\dots,1)$ satisfies $\det(RU)=-1$. For any $r_1+r_2\neq k$, replacing $U$ by $RU$ leaves the parity of $r_1+r_2$ unchanged when testing Hodge duality, and by Weyl's representation theory of $\SO(k)$~\cite{Weyl1939,Bump2013}, the only isomorphisms among $\{\bigwedge^r(\C^k)\}_{0\le r\le k}$ are the Hodge-star equivalences $\bigwedge^r\cong\bigwedge^{k-r}$ (for $r\neq k/2$) together with the decomposition $\bigwedge^{k/2}=\bigwedge^{k/2}_+\oplus\bigwedge^{k/2}_-$ into two self-dual/anti-self-dual irreducibles of equal dimension $\frac{1}{2}\binom{k}{k/2}$ when $k$ is even. Substituting the Jacobi--Laplace identity into $\E_{\SO(k)}[\det(U[A,B])\det(U[A^c,B^c])]$ reduces it directly to
+  \[
+    (-1)^{\Sigma A + \Sigma B}\,\E_{\SO(k)}\!\left[\det(U[A,B])^2\right]
+    = (-1)^{\Sigma A + \Sigma B}\,\E_{\Og(k)}\!\left[\det(U[A,B])^2\right]
+    = \frac{(-1)^{\Sigma A + \Sigma B}}{\binom{k}{r_1}},
+  \]
+  because $\det(U[A,B])^2$ is invariant under $U\mapsto RU$ (since multiplying a row by $-1$ changes $\det(U[A,B])$ by $\pm 1$, leaving its square unchanged). Likewise, for $(A',B')\notin\{(A,B),(A^c,B^c)\}$, left and right multiplication by diagonal sign matrices in $\SO(k)$ (flipping pairs of coordinates) forces the expectation to vanish whenever $A\triangle A'\notin\{\emptyset,[k]\}$ or $B\triangle B'\notin\{\emptyset,[k]\}$. This proves~\eqref{eq:minor-so}.
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[Pauli-exclusion intuition for $\Og(k)\equiv\U(k)$]\label{rem:pauli}
+Even without invoking Schur orthogonality on $\bigwedge^r$, the $\Og(k)\equiv\U(k)$ identity has a one-line physical explanation: by the First Fundamental Theorem of Invariant Theory for $\Og(k)$~\cite{Weyl1939}, every $\Og(k)$-invariant polynomial in the vectors $\bar{\psi}_u,\psi_u$ is generated by the dot products $\bar{\psi}_u\cdot\psi_u$, $\bar{\psi}_u\cdot\bar{\psi}_u$, and $\psi_u\cdot\psi_u$. Because the Grassmann components anticommute, $\bar{\psi}_u\cdot\bar{\psi}_u = \sum_c \bar{\psi}_{u,c}^2 = 0$ and $\psi_u\cdot\psi_u = 0$ identically! Thus the only surviving $\Og(k)$-invariant contractions are the $\U(k)$-invariant meson bilinears $\bar{\psi}_u\cdot\psi_u$.
+\end{remark}
+
+\begin{theorem}[$\Og(k)\equiv\U(k)$ Equivalence and Generalized Baryonic Sachs Expansion]\label{thm:baryonic-sachs}
+For every positively edge-weighted simple graph $G=(V,E,a)$, every real diagonal potential $D=\diag(d_1,\dots,d_n)$, and every $k\ge 1$:
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Exact $\Og(k)\equiv\U(k)$ Equivalence:}
+  \[
+    \Phi_G^{\Og(k)}(x;D) \equiv \Phi_G^{\U(k)}(x;D) = \Phi_G^{(k;\,0)}(x;D),
+  \]
+  and in particular $\Phi_G^{\Og(k)}(x;D)$ is unconditionally real-rooted for every $(G,a,D,k)$.
+  \item[\emph{(b)}] \emph{Generalized Baryonic Sachs Expansion:}
+  \[
+    \Phi_G^{\SU(k)}(x;D) \equiv \Phi_G^{(k;\,2)}(x;D) \quad (k\ge 2), \qquad
+    \Phi_G^{\SO(k)}(x;D) \equiv \Phi_G^{(k;\,k+1)}(x;D) \quad (k\ge 2),
+  \]
+  and $\Phi_G^{\SO(1)}(x;D) = \det(xI_n - D - A_G) = \Phi_G^{(1;\,2)}(x;D)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(a) follows immediately from Lemma~\ref{lem:one-link}(i): the one-link Grassmann kernels $Z_e^{\Og(k)}$ and $Z_e^{\U(k)}$ in~\eqref{eq:one-link} are identical, so $\Phi_G^{\Og(k)}(x;D)\equiv\Phi_G^{\U(k)}(x;D)$. Unconditional real-rootedness of $\Phi_G^{\U(k)}(x;D)$ for any positively edge-weighted graph and real diagonal potential $D$ follows from Hall--Puder--Sawin~\cite[Thm.~1.6 and Sec.~4]{HallPuderSawin2018} via Borcea--Br\"and\'en stability preservation~\cite{BorceaBranden2009} (as the multivariate polynomial $\det(\diag(x_1,\dots,x_n)\otimes I_k - A_G^{\{U_e\}})$ is real stable for every $\{U_e\}\subset\U(k)$, and the Haar expectation over $\U(k)$ preserves real stability edge by edge; setting $x_v = x - d_v$ then preserves real-rootedness).
+
+For part~(b), substitute Lemma~\ref{lem:one-link}(ii)--(iii) into~\eqref{eq:one-link}. Each edge $e=(u,v)$ chooses either a \emph{meson term} ($r_1=r_2$, identical to $\U(k)$) or a \emph{baryonic term} ($r_1+r_2=k$, with $r_1\in\{0,k\}$ for $\SU(k)$ and $r_1\in\{0,1,\dots,k\}$ for $\SO(k)$). Observe the exact Grassmann degree balance of a baryonic term on edge $e=(u,v)$ with index $(r_1, r_2)=(r, k-r)$:
+\begin{itemize}
+  \item At vertex $u$, it consumes $r$ variables from $\bar{\psi}_u$ (index set $A$) and $k-r$ variables from $\psi_u$ (index set $A^c$), for a total of $r+(k-r)=k$ Grassmann variables---exactly \emph{half} of the $2k$ variables at $u$.
+  \item At vertex $v$, it consumes $k-r$ variables from $\bar{\psi}_v$ (index set $B^c$) and $r$ variables from $\psi_v$ (index set $B$), again exactly $k$ Grassmann variables.
+\end{itemize}
+To survive the Berezin integral $\int\prod_{c=1}^k d\bar{\psi}_{u,c}\,d\psi_{u,c}$ at any vertex $u$ incident to at least one baryonic edge, the remaining $k$ variables at $u$---namely $\bar{\psi}_{u,A^c}$ and $\psi_{u,A}$---must also be saturated. Every monomer term $(x-d_u)\bar{\psi}_{u,c}\psi_{u,c}$ and every meson link term consumes an \emph{equal} number of $\bar{\psi}_{u,c}$ and $\psi_{u,c}$ with the \emph{same} color $c$, so none of them can touch $A\triangle A^c = [k]$ without colliding with an already used generator $\bar{\psi}_{u,c}$ (for $c\in A$) or $\psi_{u,c}$ (for $c\in A^c$)! Hence \emph{every} vertex $u$ incident to a baryonic edge cannot carry any monomer or meson edge, and must be incident to a second baryonic edge $e'=(w,u)$ whose complementary half-set at $u$ is precisely $(\bar{\psi}_{u,A^c}, \psi_{u,A})$, i.e.\ with the \emph{exact same} index $r$ carried forward along the orientation $w\to u\to v$ and exact color set $A$ matching at $u$!
+
+Therefore, the baryonic edges in any nonvanishing term form a vertex-disjoint collection $\mathcal{C}=\{C_1,\dots,C_r\}\in\mathcal{P}_{\mathrm{cyc}}(G)$ of simple cycles, completely decoupled from the meson-and-monomer integral on $G\setminus V(\mathcal{C})$ (which evaluates identically to $\Phi_{G\setminus V(\mathcal{C})}^{\U(k)}(x;D|_{G\setminus V(\mathcal{C})})$).
+
+It remains to compute the exact weight of a single baryonic cycle $C=(v_0,v_1,\dots,v_{\ell-1},v_0)$ of length $\ell\ge 3$ with fixed channel $r\in\{0,\dots,k\}$ (traversed in the forward orientation $v_j\to v_{j+1}$):
+\begin{enumerate}
+  \item \emph{Weight magnitude:} On edge $(v_j, v_{j+1})$, summing over the $\binom{k}{r}$ subsets $A_j$ at $v_j$ and $B_j=A_{j+1}$ at $v_{j+1}$ (with the $\binom{k}{r}^{-1}$ normalization from~\eqref{eq:minor-so} on each of the $\ell$ edges) contributes $\binom{k}{r}^{\ell}\cdot \binom{k}{r}^{-\ell} = 1$, times the edge weight product $\prod_{j=0}^{\ell-1} (-a_{v_j v_{j+1}})^{r + (k-r)} = (-1)^{k\ell} a(C)^k$.
+  \item \emph{Exact Koszul--Jacobi sign:} On each edge $e_j=(v_j,v_{j+1})$, the baryonic term contributes
+  \[
+    \bigl(\bar{\psi}_{v_j, A_j}\,\psi_{v_{j+1}, A_{j+1}}\bigr)\bigl(\bar{\psi}_{v_{j+1}, A_{j+1}^c}\,\psi_{v_j, A_j^c}\bigr) (-1)^{\Sigma A_j + \Sigma A_{j+1}}.
+  \]
+  Observe that the total Koszul--Jacobi sign around $C$ is independent of the choice of $r$-subsets $\{A_j\}_{j=0}^{\ell-1}$: exchanging a single color $c\in A_j$ with $c'\in A_j^c$ at vertex $v_j$ alters $\Sigma A_j$ by $c'-c$ in \emph{both} incident edge factors $e_{j-1}$ and $e_j$ (contributing $(-1)^{2(c'-c)}=+1$), while swapping $\bar{\psi}_{v_j,c}\leftrightarrow\bar{\psi}_{v_j,c'}$ and $\psi_{v_j,c}\leftrightarrow\psi_{v_j,c'}$ in pairs is an even Grassmann permutation. It therefore suffices to evaluate the sign at $A_j=\{1,\dots,r\}$ and $A_j^c=\{r+1,\dots,k\}$ for all $j$. Then $\Sigma A_j + \Sigma A_{j+1} = 2\Sigma A_j$ is even, so every Jacobi sign~\eqref{eq:minor-so} equals $+1$. Furthermore, the $k$ colors decouple into $k$ independent $1$-color loops: colors $1,\dots,r$ traverse $C$ forward via $\prod_{j=0}^{\ell-1}(-a_{e_j}\bar{\psi}_{v_j,c}\psi_{v_{j+1},c})$, and colors $r+1,\dots,k$ traverse $C$ in reverse via $\prod_{j=0}^{\ell-1}(-a_{e_j}\bar{\psi}_{v_{j+1},c}\psi_{v_j,c})$. In \emph{each} single color $c\in[k]$, the Berezin integral of a directed $\ell$-cycle equals
+  \[
+    (-1)^{\ell} a(C) \cdot (-1)^{\ell-1} = -a(C)
+  \]
+  (the standard Sachs cycle sign $-1$ for a directed $\ell$-cycle in $\det(xI-A)$). Multiplying over all $k$ independent colors yields $(-a(C))^k = (-1)^k a(C)^k$ \emph{for every channel $r\in\{0,1,\dots,k\}$}, completely independent of $r$ and $\ell$.
+  \item \emph{Channel count $\alpha(\Gamma)$:} On an undirected cycle $C$, reversing the orientation of $C$ sends channel $r$ to channel $k-r$. In the expansion~\eqref{eq:one-link}, each unordered edge of $C$ is traversed once, and choosing channel $r\in\{0,\dots,k\}$ relative to a fixed reference orientation of $C$ enumerates all distinct baryonic states on $C$ bijectively (for $r\neq k-r$, the pairs $(r,k-r)$ and $(k-r,r)$ correspond to the two opposite orientations of the same unbalanced block; for $k$ even and $r=k/2$, the balanced state $(k/2,k/2)$ is self-conjugate under reversal and occurs once). Hence the total baryonic cycle factor is
+  \[
+    \alpha(\SU(k)) = |\{0,k\}| = 2, \qquad \alpha(\SO(k)) = |\{0,1,\dots,k\}| = k + 1.
+  \]
+\end{enumerate}
+Summing over all vertex-disjoint cycle packings $\mathcal{C}\in\mathcal{P}_{\mathrm{cyc}}(G)$ gives~\eqref{eq:baryonic-sachs} with $\alpha(\SU(k))=2$ and $\alpha(\SO(k))=k+1$.
+\end{proof}
+
+\section{Five-Group Cycle Symbols, Exact \texorpdfstring{$\SU(k)$}{SU(k)} Root-Count Law, and the Symplectic Sum-of-Squares Theorem}
+
+We now determine the exact gauge-averaged characteristic polynomial on any unweighted cycle $C_\ell$ ($\ell\ge 3$, $D=0$) across all five classical compact Lie groups, including the compact symplectic group $\Sp(m)=\mathrm{USp}(2m)$ (which lies outside the Sachs family~\eqref{eq:baryonic-sachs} because the skew-symmetric symplectic form $\omega$ generates non-trivial pairing terms $\psi_u^T \omega \psi_u\neq 0$).
+
+Let $T_\ell(\cos\theta)=\cos(\ell\theta)$ and $U_k(\cos\theta)=\frac{\sin((k+1)\theta)}{\sin\theta}$ denote the Chebyshev polynomials of the first and second kind~\cite{Szego1939}. Recall that on $C_\ell$, the matching polynomial is $\mu_{C_\ell}(x)=2T_\ell(x/2)$~\cite{Godsil1993}. Fixing a spanning path of $C_\ell$ to the identity matrix $I_k$ (gauge fixing) leaves a single Haar-random holonomy $U\sim\mathrm{Haar}(\Gamma)$ on the closing edge, so by Schur triangulation of $U$ with eigenvalues $\{e^{i\theta_1},\dots,e^{i\theta_k}\}$,
+\begin{equation}\label{eq:cycle-holonomy}
+  \Phi_{C_\ell}^{\Gamma}(x) = \E_{U\sim\mathrm{Haar}(\Gamma)}\!\left[\prod_{j=1}^k \bigl(2T_\ell(x/2) - 2\cos\theta_j\bigr)\right] = P_k^{\Gamma}\!\bigl(2T_\ell(x/2)\bigr),
+\end{equation}
+where the \emph{universal cycle symbol} $P_k^{\Gamma}(z) := \E_{U\sim\mathrm{Haar}(\Gamma)}[\det(zI_k - (U+U^*))]$ is a monic degree-$k$ polynomial independent of $\ell$. (For $\Sp(m)$, $k=2m$ and we write $P_{2m}^{\Sp(m)}(z)$.)
+
+\begin{theorem}[Five-Group Cycle Symbols, Exact $\SU(k)$ Real-Root Count, and Symplectic SOS Obstruction]\label{thm:cycle-symbols}
+For every cycle length $\ell\ge 3$ and $z:=2T_\ell(x/2)=\mu_{C_\ell}(x)$, $\Phi_{C_\ell}^{\Gamma}(x)=P^{\Gamma}(z)$ where:
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Unitary and Orthogonal groups ($k\ge 1$):}
+  \[
+    P_k^{\U(k)}(z) = P_k^{\Og(k)}(z) = U_k(z/2),
+  \]
+  which has $k$ simple real roots $z_j = 2\cos\bigl(\frac{j\pi}{k+1}\bigr)\in(-2,2)$ ($1\le j\le k$), lifting to $k\ell$ simple real roots of $\Phi_{C_\ell}^{\U(k)}(x)=\Phi_{C_\ell}^{\Og(k)}(x)$.
+  \item[\emph{(b)}] \emph{Special Unitary group ($k\ge 2$):}
+  \[
+    P_k^{\SU(k)}(z) = U_k(z/2) + 2(-1)^k.
+  \]
+  All real roots of $P_k^{\SU(k)}(z)$ are simple and lie strictly inside $(-2,-\sqrt{3}]\cup[\sqrt{3},2)$, leaving a universal \emph{baryonic forbidden spectral gap} $(-\sqrt{3},+\sqrt{3})$ completely devoid of real roots for every $k\ge 2$. Moreover, the exact number of real roots of $P_k^{\SU(k)}(z)$ is
+  \begin{equation}\label{eq:su-root-count}
+    \#_{\R}\!\left(P_k^{\SU(k)}\right) =
+    \begin{cases}
+      4\left\lfloor \dfrac{k+4}{12} \right\rfloor, & k\ge 2 \text{ even},\\[8pt]
+      2\left\lfloor \dfrac{k-3}{6} \right\rfloor + 1, & k\ge 3 \text{ odd},
+    \end{cases}
+  \end{equation}
+  so $\lim_{k\to\infty} \frac{1}{k}\#_{\R}(P_k^{\SU(k)}) = \frac{1}{3}$ (and $\Phi_{C_\ell}^{\SU(k)}(x)$ has exactly $\ell\cdot\#_{\R}(P_k^{\SU(k)})$ simple real roots).
+  \item[\emph{(c)}] \emph{Special Orthogonal group and negative coset $\Og^-(k)$ ($k\ge 1$):}
+  \[
+    P_k^{\SO(k)}(z) = U_k(z/2) + (k+1)(-1)^k, \qquad
+    P_k^{\Og^-(k)}(z) = U_k(z/2) - (k+1)(-1)^k.
+  \]
+  Consequently, $P_k^{\SO(k)}(z)$ has \emph{zero} real roots for every even $k\ge 2$, and \emph{exactly one} simple real root ($z=+2$) for every odd $k\ge 1$ (lifting to $\ell$ real roots of $\Phi_{C_\ell}^{\SO(k)}(x)$ counted with multiplicity). Likewise, $P_k^{\Og^-(k)}(z)$ has exactly $2$ simple real roots ($z=\pm 2$) for even $k\ge 2$ and $1$ simple real root ($z=-2$) for odd $k\ge 1$.
+  \item[\emph{(d)}] \emph{Compact Symplectic group $\Sp(m)=\mathrm{USp}(2m)$ ($m\ge 1$):} Letting $J_m$ be the $m\times m$ tridiagonal adjacency matrix of the path $P_m$ ($(J_m)_{i,j}=\delta_{|i-j|,1}$) and $e_m=(0,\dots,0,1)^T\in\R^m$,
+  \begin{equation}\label{eq:sp-sos}
+    P_{2m}^{\Sp(m)}(z) = \det\!\Bigl((zI_m - J_m)^2 + e_m e_m^T\Bigr) = \sum_{r=0}^{m} U_r(z/2)^2 \ge 1 \qquad (\forall\, z\in\R).
+  \end{equation}
+  Hence $\Phi_{C_\ell}^{\Sp(m)}(x) = \sum_{r=0}^m U_r(T_\ell(x/2))^2 \ge 1$ has \emph{strictly zero real roots} for every $m\ge 1$ and every $\ell\ge 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} On $C_\ell$, the empty cycle packing gives $\Phi_{C_\ell}^{\U(k)}(x) = P_k^{\U(k)}(z)$. By the Weyl integration formula on $\U(k)$~\cite{Weyl1939,Bump2013}, $P_k^{\U(k)}(z)$ equals the $k\times k$ Toeplitz determinant $\det\bigl(\int_0^{2\pi} (z - 2\cos\theta)e^{i(a-b)\theta}\frac{d\theta}{2\pi}\bigr)_{1\le a,b\le k} = \det(zI_k - J_k) = U_k(z/2)$. By Theorem~\ref{thm:baryonic-sachs}(a), $P_k^{\Og(k)}(z)=P_k^{\U(k)}(z)$.
+
+\textbf{(b) and (c) Algebraic formulas:} On $C_\ell$, the only non-empty cycle packing is $\mathcal{C}=\{C_\ell\}$ itself, with $a(C_\ell)=1$ and $G\setminus V(C_\ell)=\emptyset$. By Theorem~\ref{thm:baryonic-sachs}(b), $\Phi_{C_\ell}^{(k;\,\alpha)}(x) = \Phi_{C_\ell}^{\U(k)}(x) + \alpha(-1)^k = U_k(z/2) + \alpha(-1)^k$. Setting $\alpha=2$ gives $P_k^{\SU(k)}(z)$ and setting $\alpha=k+1$ gives $P_k^{\SO(k)}(z)$; since $\Og(k)=\SO(k)\sqcup\Og^-(k)$ with equal Haar weight $1/2$, $P_k^{\Og^-(k)} = 2P_k^{\Og(k)} - P_k^{\SO(k)} = U_k(z/2)-(k+1)(-1)^k$.
+
+\textbf{(b) Exact real-root count~\eqref{eq:su-root-count} and forbidden gap:} Fix $k\ge 2$. First, for $|z|\ge 2$, write $z=\pm 2\cosh t$ ($t\ge 0$); then $|U_k(z/2)| = \sum_{j=0}^k e^{(k-2j)t} \ge k+1 \ge 3 > 2$, so $P_k^{\SU(k)}(z)\neq 0$ for all $|z|\ge 2$. Next, parameterize $(-2,2)$ by $z=2\cos\phi$ with $\phi\in(0,\pi)$ (a diffeomorphism preserving root multiplicities). Then $P_k^{\SU(k)}(2\cos\phi)=0$ if and only if
+\[
+  g_k(\phi) := \sin((k+1)\phi) + 2(-1)^k \sin\phi = 0.
+\]
+Whenever $g_k(\phi)=0$, we have $2\sin\phi = |\sin((k+1)\phi)| \le 1$, hence $\sin\phi\le \frac{1}{2}$, which forces $\phi\in(0,\frac{\pi}{6}]\cup[\frac{5\pi}{6},\pi)$, i.e.\ $z\in(-2,-\sqrt{3}]\cup[\sqrt{3},2)$. Thus $(-\sqrt{3},+\sqrt{3})$ contains zero real roots.
+
+To count the exact number of roots of $g_k$ in $(0,\frac{\pi}{6}]\cup[\frac{5\pi}{6},\pi)$, consider first the helper function $h_k(\psi):=\sin((k+1)\psi)+2\sin\psi$ on $\psi\in(0,\frac{\pi}{6}]$ (which governs \emph{both} wings for even $k$ via $g_k(\pi-\phi)=g_k(\phi)=h_k(\phi)$, and the \emph{left} wing $z\in(-2,-\sqrt{3}]$ for odd $k$ via $g_k(\pi-\psi)=-h_k(\psi)$). Notice the key convexity property: at every $\psi\in(0,\frac{\pi}{6}]$ where $h_k(\psi)\le 0$, we have $\sin((k+1)\psi)\le -2\sin\psi < 0$ and therefore
+\begin{equation}\label{eq:hk-convex}
+  h_k''(\psi) = -(k+1)^2 \sin((k+1)\psi) - 2\sin\psi \ge \bigl((k+1)^2 - 1\bigr)\,2\sin\psi > 0.
+\end{equation}
+Since $h_k(\psi)>0$ whenever $\sin((k+1)\psi)\ge 0$, roots of $h_k$ in $(0,\frac{\pi}{6}]$ can occur only inside the negative half-periods $I_j := \bigl(\frac{(2j-1)\pi}{k+1},\,\frac{2j\pi}{k+1}\bigr)$ ($j\ge 1$), whose midpoints are $m_j := \frac{(4j-1)\pi}{2(k+1)}$:
+\begin{itemize}
+  \item \emph{Case 1: $m_j < \frac{\pi}{6}$ (i.e.\ $12j-3 < k+1$).} Here $h_k(m_j) = -1 + 2\sin m_j < 0$, while $h_k>0$ at the left endpoint of $I_j$ and $h_k(\min(\frac{2j\pi}{k+1},\frac{\pi}{6}))>0$ (if $\frac{2j\pi}{k+1}>\frac{\pi}{6}$, then $(k+1)\frac{\pi}{6}\in((2j-\frac{1}{2})\pi, 2j\pi)$ so $\sin((k+1)\frac{\pi}{6})>-1$, giving $h_k(\frac{\pi}{6})>0$). By~\eqref{eq:hk-convex}, $h_k$ is strictly convex on $\{h_k\le 0\}\cap I_j$, so it crosses $0$ \emph{exactly twice}, both times simply.
+  \item \emph{Case 2: $m_j = \frac{\pi}{6}$ (occurs iff $k\equiv 8\pmod{12}$).} Here $h_k(\frac{\pi}{6}) = -1 + 1 = 0$ and $h_k'(\frac{\pi}{6}) = (k+1)\cdot 0 + \sqrt{3} = \sqrt{3} > 0$, so $h_k(\psi)<0$ immediately to the left of $\frac{\pi}{6}$. By~\eqref{eq:hk-convex}, $h_k$ again has \emph{exactly two} simple roots in $I_j\cap(0,\frac{\pi}{6}]$ (one strictly before $\frac{\pi}{6}$ and one at $\frac{\pi}{6}$).
+  \item \emph{Case 3: $\frac{(2j-1)\pi}{k+1} < \frac{\pi}{6} < m_j$ (occurs iff $k\equiv 6$ or $7\pmod{12}$).} Then for every $\psi\in\bigl[\frac{(2j-1)\pi}{k+1},\frac{\pi}{6}\bigr]$, the angle $(k+1)\psi$ lies in $\bigl[(2j-1)\pi,(2j-1)\pi+\frac{\pi}{3}\bigr]$, so $\cos((k+1)\psi)\le -\frac{1}{2}$. Because $k\ge 6$,
+  \[
+    h_k'(\psi) = (k+1)\cos((k+1)\psi) + 2\cos\psi \le -\frac{k+1}{2} + 2 \le -\frac{3}{2} < 0.
+  \]
+  Hence $h_k$ is strictly decreasing on this subinterval, attaining its minimum at $\psi=\frac{\pi}{6}$, where $h_k(\frac{\pi}{6})\ge 1-\frac{\sqrt{3}}{2}>0$. Thus \emph{zero} roots occur in this partial arc.
+\end{itemize}
+Therefore, the exact number of roots of $h_k$ in $(0,\frac{\pi}{6}]$ is $2|\{j\ge 1: 12j-3\le k+1\}| = 2\lfloor(k+4)/12\rfloor$, all simple. For even $k\ge 2$, doubling yields $\#_{\R}(P_k^{\SU(k)}) = 4\lfloor(k+4)/12\rfloor$.
+
+For odd $k\ge 3$, the left wing contributes $2\lfloor(k+4)/12\rfloor$ simple roots, and the right wing $z\in[\sqrt{3},2)$ is governed by $g_k(\phi)=\sin((k+1)\phi)-2\sin\phi$ on $(0,\frac{\pi}{6}]$. Whenever $g_k(\phi)\ge 0$, we have $g_k''(\phi)\le -((k+1)^2-1)2\sin\phi < 0$ (strict concavity on $\{g_k\ge 0\}$).
+\begin{itemize}
+  \item On the initial positive arc $I_0=(0,\frac{\pi}{k+1})$: $g_k(0)=0$, $g_k'(0)=k-1\ge 2>0$, and $g_k(\min(\frac{\pi}{k+1},\frac{\pi}{6}))<0$ (at $k=3$, $g_3(\frac{\pi}{6})=\frac{\sqrt{3}}{2}-1<0$). Strict concavity on $\{g_k\ge 0\}$ gives \emph{exactly one} simple root in $I_0\cap(0,\frac{\pi}{6}]$.
+  \item On each subsequent positive arc $I_j^+=\bigl(\frac{2j\pi}{k+1},\frac{(2j+1)\pi}{k+1}\bigr)$ ($j\ge 1$) with midpoint $m_j^+=\frac{(4j+1)\pi}{2(k+1)}$: since $k$ is odd, $m_j^+=\frac{\pi}{6}$ never occurs (it would require $k=12j+2$). Whenever $m_j^+<\frac{\pi}{6}$ (i.e.\ $12j+3\le k+1$, giving $\lfloor(k-2)/12\rfloor = \lfloor(k-3)/12\rfloor$ arcs since $k-2$ is odd), $g_k(m_j^+)=1-2\sin m_j^+>0$ and strict concavity yields \emph{exactly two} simple roots. Whenever $\frac{2j\pi}{k+1}<\frac{\pi}{6}<m_j^+$ (which for odd $k$ occurs only when $k=12j+1$), $(k+1)\phi\in[2j\pi,2j\pi+\frac{\pi}{3}]$, so $g_k'(\phi)\ge \frac{k+1}{2}-2 = 6j-1\ge 5>0$ throughout the subinterval, and $g_k(\phi)\le g_k(\frac{\pi}{6}) = \frac{\sqrt{3}}{2}-1<0$ (zero roots).
+\end{itemize}
+Combining both wings for odd $k\ge 3$ and applying Hermite's floor identity (since $k+3$ is even and $k+4$ is odd, $\lfloor(k+4)/12\rfloor = \lfloor(k+3)/12\rfloor$) gives
+\[
+  \#_{\R}\!\left(P_k^{\SU(k)}\right) = 2\left\lfloor\frac{k+4}{12}\right\rfloor + 1 + 2\left\lfloor\frac{k-3}{12}\right\rfloor = 2\left\lfloor\frac{k-3}{6}\right\rfloor + 1,
+\]
+proving~\eqref{eq:su-root-count}. Since every real root lies in $(-2,2)$ and is simple, the preimage under $z=2T_\ell(x/2)$ consists of $\ell\cdot\#_{\R}(P_k^{\SU(k)})$ simple real roots of $\Phi_{C_\ell}^{\SU(k)}(x)$.
+
+\textbf{(c) $\SO(k)$ and $\Og^-(k)$ real-root counts:} For $\phi\in(0,\pi)$, $U_k(\cos\phi)=\sum_{j=0}^k e^{i(k-2j)\phi}$ satisfies $|U_k(\cos\phi)| < k+1$ strictly (equality requires all $k+1$ unit complex numbers to share the same phase, forcing $e^{2i\phi}=1$, impossible on $(0,\pi)$). At $z=\pm 2$, $U_k(1)=k+1$ and $U_k(-1)=(-1)^k(k+1)$, while $U_k'(1)=\frac{1}{3}k(k+1)(k+2)>0$ and $|U_k(z/2)|>k+1$ for $|z|>2$. Hence $U_k(z/2)+(k+1)(-1)^k$ is strictly positive on $\R$ for even $k\ge 2$ ($0$ real roots), and has the unique simple real root $z=+2$ for odd $k\ge 1$. The analogous check gives $z=\pm 2$ (even $k\ge 2$) and $z=-2$ (odd $k\ge 1$) for $\Og^-(k)$. On $C_\ell$, $2T_\ell(x/2)=\pm 2$ has $\ell$ real roots counted with multiplicity ($x=2\cos(2\pi j/\ell)$ or $2\cos((2j+1)\pi/\ell)$).
+
+\textbf{(d) Compact Symplectic Sum-of-Squares Theorem:} Every $U\in\Sp(m)=\mathrm{USp}(2m)$ has conjugate-pair eigenvalues $\{e^{i\theta_1}, e^{-i\theta_1},\dots,e^{i\theta_m},e^{-i\theta_m}\}$ ($\theta_j\in[0,\pi]$). By the Weyl integration formula for the type-$C_m$ compact Lie group $\Sp(m)$~\cite{Weyl1939,Bump2013},
+\[
+  P_{2m}^{\Sp(m)}(z) = \frac{1}{m!}\int_{[0,\pi]^m} \left(\prod_{j=1}^m (z - 2\cos\theta_j)^2\right)
+  \left(\prod_{1\le a<b\le m} (2\cos\theta_a - 2\cos\theta_b)^2\right)
+  \prod_{j=1}^m \frac{2}{\pi}\sin^2\theta_j\, d\theta_j.
+\]
+The polynomials $\phi_r(\theta) := U_r(\cos\theta)$ ($r=0,1,\dots,m-1$) are monic of degree $r$ in $2\cos\theta$ and orthonormal with respect to the semicircle measure $d\mu(\theta):=\frac{2}{\pi}\sin^2\theta\,d\theta$ on $[0,\pi]$~\cite{Szego1939}. Because the Vandermonde factor $\prod_{a<b}(2\cos\theta_a - 2\cos\theta_b)$ equals $\det(\phi_{r-1}(\theta_s))_{1\le r,s\le m}$, Andr\'eief's identity~\cite{Andreief1883,Forrester2010} immediately collapses the $m$-fold integral into a single $m\times m$ Gram determinant:
+\begin{equation}\label{eq:sp-gram}
+  P_{2m}^{\Sp(m)}(z) = \det\!\bigl(G_m(z)\bigr), \qquad
+  \bigl(G_m(z)\bigr)_{r,s} = \int_0^\pi (z - 2\cos\theta)^2\, U_{r-1}(\cos\theta)U_{s-1}(\cos\theta)\, d\mu(\theta).
+\end{equation}
+By the Chebyshev three-term recurrence $2\cos\theta\, U_{r-1}(\cos\theta) = U_{r-2}(\cos\theta) + U_r(\cos\theta)$ (with $U_{-1}\equiv 0$), the multiplication operator $(z - 2\cos\theta)$ maps the orthonormal basis $\{U_0,\dots,U_{m-1}\}$ into $\operatorname{span}\{U_0,\dots,U_m\}$ via the $(m+1)\times m$ matrix
+\[
+  B_m(z) = \begin{pmatrix} zI_m - J_m \\ -e_m^T \end{pmatrix}.
+\]
+By Parseval's identity in $L^2([0,\pi], d\mu)$, the Gram matrix is therefore exactly
+\[
+  G_m(z) = B_m(z)^T B_m(z) = (zI_m - J_m)^2 + e_m e_m^T.
+\]
+Finally, let $T_m(z) := zI_m - J_m$ (which is symmetric with $\det T_m(z) = U_m(z/2)$). For any $z$ not a root of $U_m(z/2)$, Cramer's rule gives the entries of the last column $v = T_m(z)^{-1} e_m$: the $(i,m)$-cofactor of the tridiagonal Toeplitz matrix $T_m(z)$ is $(-1)^{i+m} \det(T_{i-1}(z))\cdot (-1)^{m-i} = U_{i-1}(z/2)$ for every $1\le i\le m$, so $v_i = U_{i-1}(z/2)/U_m(z/2)$. Applying the matrix determinant lemma to $G_m(z) = T_m(z)^2 + e_m e_m^T$ yields
+\begin{align*}
+  P_{2m}^{\Sp(m)}(z) &= \det\!\bigl(T_m(z)\bigr)^2 \left(1 + e_m^T T_m(z)^{-2} e_m\right)
+  = U_m(z/2)^2 \left(1 + \|T_m(z)^{-1} e_m\|_2^2\right) \\
+  &= U_m(z/2)^2 + \sum_{r=0}^{m-1} U_r(z/2)^2 = \sum_{r=0}^{m} U_r(z/2)^2.
+\end{align*}
+Since both sides are polynomials in $z$, the identity holds for all $z\in\C$. For all $z\in\R$, the $r=0$ term equals $U_0(z/2)^2 = 1$, hence $P_{2m}^{\Sp(m)}(z)\ge 1$ everywhere on $\R$, completing the proof.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.97\linewidth,
+  height=5.6cm,
+  xlabel={Rank $k$ (or $2m$ for $\Sp(m)$)},
+  ylabel={Real-root fraction $\#_{\R}(P_k^{\Gamma})/k$},
+  xmin=1, xmax=24,
+  ymin=-0.05, ymax=1.10,
+  xtick={2,6,10,14,18,22},
+  ytick={0,0.3333,0.6667,1},
+  yticklabels={$0$,$\tfrac{1}{3}$,$\tfrac{2}{3}$,$1$},
+  grid=major,
+  grid style={dashed,gray!30},
+  legend style={at={(0.97,0.72)},anchor=east,font=\scriptsize,fill=white,fill opacity=0.92},
+  title={\small (a) Real-root fraction vs.\ rank $k$},
+  title style={yshift=-4pt},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+% U(k), O(k) = 1
+\addplot[color=blue!75!black, thick, mark=*, mark size=1.3pt] coordinates {
+  (1,1)(2,1)(3,1)(4,1)(5,1)(6,1)(7,1)(8,1)(9,1)(10,1)(11,1)(12,1)
+  (13,1)(14,1)(15,1)(16,1)(17,1)(18,1)(19,1)(20,1)(21,1)(22,1)(23,1)(24,1)
+};
+\addlegendentry{$\U(k),\Og(k)$}
+
+% SU(k) exact closed formula
+\addplot[color=red!80!black, thick, mark=square*, mark size=1.3pt] coordinates {
+  (2,0.0000)(3,0.3333)(4,0.0000)(5,0.2000)(6,0.0000)(7,0.1429)
+  (8,0.5000)(9,0.3333)(10,0.4000)(11,0.2727)(12,0.3333)(13,0.2308)
+  (14,0.2857)(15,0.3333)(16,0.2500)(17,0.2941)(18,0.2222)(19,0.2632)
+  (20,0.4000)(21,0.3333)(22,0.3636)(23,0.3043)(24,0.3333)
+};
+\addlegendentry{$\SU(k)$}
+
+% SO(k)
+\addplot[color=teal!75!black, thick, mark=triangle*, mark size=1.5pt] coordinates {
+  (2,0.0000)(3,0.3333)(4,0.0000)(5,0.2000)(6,0.0000)(7,0.1429)
+  (8,0.0000)(9,0.1111)(10,0.0000)(11,0.0909)(12,0.0000)(13,0.0769)
+  (14,0.0000)(15,0.0667)(16,0.0000)(17,0.0588)(18,0.0000)(19,0.0526)
+  (20,0.0000)(21,0.0476)(22,0.0000)(23,0.0435)(24,0.0000)
+};
+\addlegendentry{$\SO(k)$}
+
+% Sp(m) at k=2m
+\addplot[color=orange!85!black, thick, mark=diamond*, mark size=1.7pt] coordinates {
+  (2,0)(4,0)(6,0)(8,0)(10,0)(12,0)(14,0)(16,0)(18,0)(20,0)(22,0)(24,0)
+};
+\addlegendentry{$\Sp(k/2)$}
+
+% Asymptotic 1/3 guide
+\addplot[dashed, black!60, domain=1:24] {0.33333};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.97\linewidth,
+  height=5.6cm,
+  xlabel={$\operatorname{Re}(z)$},
+  ylabel={$\operatorname{Im}(z)$},
+  xmin=-2.15, xmax=2.15,
+  ymin=-0.62, ymax=0.62,
+  xtick={-2,-1,0,1,2},
+  xticklabels={$-2$,$-1$,$0$,$1$,$2$},
+  ytick={-0.5,-0.25,0,0.25,0.5},
+  grid=major,
+  grid style={dashed,gray!30},
+  legend style={at={(0.5,0.97)},anchor=north,legend columns=2,font=\scriptsize,fill=white,fill opacity=0.92},
+  title={\small (b) Complex root loci at degree $12$},
+  title style={yshift=-4pt},
+  tick label style={font=\scriptsize},
+  label style={font=\footnotesize}
+]
+% Forbidden spectral gap (-sqrt(3), sqrt(3)) shaded
+\fill[red!10] (axis cs:-1.7321,-0.62) rectangle (axis cs:1.7321,0.62);
+\draw[red!50!black, densely dashed] (axis cs:-1.7321,-0.62) -- (axis cs:-1.7321,0.62);
+\draw[red!50!black, densely dashed] (axis cs:1.7321,-0.62) -- (axis cs:1.7321,0.62);
+\draw[black!45, thin] (axis cs:-2.15,0) -- (axis cs:2.15,0);
+\node[font=\tiny, red!65!black, anchor=west] at (axis cs:-1.71,0.52) {$-\sqrt{3}$};
+\node[font=\tiny, red!65!black, anchor=east] at (axis cs:1.71,0.52) {$+\sqrt{3}$};
+
+% SU(12) roots (4 real in outer wings, 8 complex)
+\addplot[only marks, color=red!80!black, mark=square*, mark size=2.1pt] coordinates {
+  (-1.9175, 0.0000) (-1.8327, 0.0000)
+  (-1.3401,-0.1100) (-1.3401, 0.1100)
+  (-0.4853,-0.1926) (-0.4853, 0.1926)
+  ( 0.4853,-0.1926) ( 0.4853, 0.1926)
+  ( 1.3401,-0.1100) ( 1.3401, 0.1100)
+  ( 1.8327, 0.0000) ( 1.9175, 0.0000)
+};
+\addlegendentry{$\SU(12)$}
+
+% Sp(6) roots (0 real, 12 complex)
+\addplot[only marks, color=orange!85!black, mark=diamond*, mark size=2.4pt] coordinates {
+  (-1.7822,-0.1765) (-1.7822, 0.1765)
+  (-1.2198,-0.3468) (-1.2198, 0.3468)
+  (-0.4330,-0.4475) (-0.4330, 0.4475)
+  ( 0.4330,-0.4475) ( 0.4330, 0.4475)
+  ( 1.2198,-0.3468) ( 1.2198, 0.3468)
+  ( 1.7822,-0.1765) ( 1.7822, 0.1765)
+};
+\addlegendentry{$\Sp(6)$}
+
+\node[font=\tiny, red!65!black, align=center] at (axis cs:0,-0.55) {Forbidden real gap $(-\sqrt{3},+\sqrt{3})$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\caption{(a)~Exact real-root fraction $\#_{\R}(P_k^{\Gamma})/k$ of the cycle symbol across all five classical compact Lie groups for $k\le 24$, showing the period-$12$/period-$6$ staircase of $\SU(k)$ converging to $1/3$ (Theorem~\ref{thm:cycle-symbols}(b)), the $0$ or $1/k$ collapse of $\SO(k)$, and the identically zero real-root fraction of $\Sp(m)$. (b)~Complex root loci at degree $12$ comparing $P_{12}^{\SU(12)}(z)$ ($4$ simple real roots strictly outside the shaded baryonic forbidden gap $(-\sqrt{3},+\sqrt{3})$) against $P_{12}^{\Sp(6)}(z)$ ($0$ real roots by~\eqref{eq:sp-sos}).}
+\label{fig:five-groups}
+\end{figure}
+
+Figure~\ref{fig:five-groups} illustrates both the five-group real-root fraction hierarchy and the complex root geometry at degree $12$. Remarkably, even for non-cycle graphs the symplectic sum-of-squares obstruction persists: on the unweighted paw graph ($K_3$ with one pendant edge, $n=4$), direct Weyl integration over $\Sp(2)$ yields a degree-$16$ polynomial with \emph{zero} real roots (verified symbolically in Section~\ref{sec:verification}).
+
+\section{The \texorpdfstring{$k=2$}{k=2} Cycle-Packing M\"obius Identity and the All-Graphs Non-Abelian Forest Dichotomy}
+
+We now specialize to rank $k=2$ and prove that for \emph{every} positively edge-weighted simple graph $G=(V,E,a)$ and \emph{every} real diagonal potential $D$, the entire baryonic Sachs family $\Phi_G^{(2;\,\alpha)}(x;D)$ admits an exact sum-of-squares expansion in terms of matching polynomials of cycle-deleted subgraphs.
+
+\begin{lemma}[Two-matching cycle-packing identity]\label{lem:mu2-identity}
+For every positively edge-weighted simple graph $G=(V,E,a)$ ($w_e=a_e^2$) and every real diagonal potential $D$,
+\begin{equation}\label{eq:mu2-identity}
+  \mu_G(x;D)^2 = \sum_{\mathcal{C}\in\mathcal{P}_{\mathrm{cyc}}(G)} w(\mathcal{C})\, \Phi_{G\setminus V(\mathcal{C})}^{\U(2)}\!\left(x; D\big|_{G\setminus V(\mathcal{C})}\right) = \Phi_G^{(2;\,1)}(x;D).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We compare the expansion of $\mu_G(x;D)^2$ with the Berezin--Grassmann $2$-multimatching expansion of $\Phi_G^{\U(2)}(x;D)$ directly. By~\eqref{eq:one-link} and Lemma~\ref{lem:one-link}(i), every edge $e\in E$ in $\Phi_G^{\U(2)}(x;D)$ carries a multiplicity $m_e\in\{0,1,2\}$ such that $\deg_m(v):=\sum_{e\ni v} m_e \le 2$ for every vertex $v\in V$, with weight
+\begin{equation}\label{eq:u2-multimatching}
+  \Phi_G^{\U(2)}(x;D) = \sum_{\substack{m:E\to\{0,1,2\}\\ \deg_m(v)\le 2}} \left(\prod_{e\in E} \frac{(-w_e)^{m_e}}{\binom{2}{m_e}(m_e!)^2}\right) \prod_{v\in V} \frac{2!}{(2-\deg_m(v))!}(x-d_v)^{2-\deg_m(v)}.
+\end{equation}
+Since $\deg_m(v)\le 2$ at every vertex, the multigraph $H(m)$ supported on edges with $m_e\ge 1$ decomposes uniquely into vertex-disjoint connected components of five types:
+\begin{enumerate}
+  \item \emph{Isolated vertices} ($\deg_m(v)=0$): factor $(x-d_v)^2$.
+  \item \emph{Double edges} ($m_e=2$): $\frac{w_e^2}{1\cdot 4}\cdot 2\cdot 2 = +w_e^2$.
+  \item \emph{Paths of length $L\ge 1$} ($m_e=1$ on $L$ edges, $L-1$ internal vertices of degree $2$, $2$ endpoints of degree $1$): factor $\bigl(\frac{-1}{2}\bigr)^L \cdot 2^{L-1} \cdot 2^2 \cdot \prod_{e} w_e \cdot (x-d_{u})(x-d_{v}) = 2(-1)^L \bigl(\prod_e w_e\bigr)(x-d_u)(x-d_v)$.
+  \item \emph{Even cycles $C$ of length $\ell=2t$} ($m_e=1$ on $\ell$ edges, $\ell$ vertices of degree $2$): factor $\bigl(\frac{-1}{2}\bigr)^{\ell} \cdot 2^{\ell}\, w(C) = (-1)^{\ell} w(C) = +w(C)$.
+  \item \emph{Odd cycles $C$ of length $\ell=2t+1$} ($m_e=1$ on $\ell$ edges, $\ell$ vertices of degree $2$): factor $\bigl(\frac{-1}{2}\bigr)^{\ell}\cdot 2^{\ell}\, w(C) = (-1)^{\ell} w(C) = -w(C)$.
+\end{enumerate}
+
+Now expand
+\[
+  \mu_G(x;D)^2 = \sum_{(M_1,M_2)\in\mathcal{M}(G)^2} (-1)^{|M_1|+|M_2|} w(M_1)w(M_2)\prod_{v\in V}(x-d_v)^{2-\deg_{M_1+M_2}(v)}.
+\]
+The multigraph union $M_1+M_2$ has the \emph{exact same} set of allowed degree-$\le 2$ multigraphs $H(m)$ (except that odd cycles cannot be $2$-edge-colored by $M_1$ and $M_2$), and the number of ordered pairs $(M_1,M_2)$ producing a given component $K$ of $H(m)$ is:
+\begin{itemize}
+  \item $1$ for isolated vertices and double edges (identical to $\Phi_G^{\U(2)}$);
+  \item $2$ for every path of length $L\ge 1$ (start with $M_1$ or $M_2$), with sign $(-1)^L$ (identical to $\Phi_G^{\U(2)}$!);
+  \item $2$ for every even cycle $C$ (two proper $2$-edge-colorings), with sign $(-1)^{2t}=+1$, giving weight $+2w(C)$ vs.\ $+w(C)$ in $\Phi_G^{\U(2)}$;
+  \item $0$ for every odd cycle $C$ (no proper $2$-edge-coloring), giving weight $0$ vs.\ $-w(C)$ in $\Phi_G^{\U(2)}$.
+\end{itemize}
+Remarkably, the discrepancy between the cycle weight in $\mu_G(x;D)^2$ and in $\Phi_G^{\U(2)}(x;D)$ is \emph{identically $+w(C)$ for both parities}:
+\[
+  \underbrace{2w(C) - w(C)}_{\text{even cycle}} = +w(C), \qquad
+  \underbrace{0 - (-w(C))}_{\text{odd cycle}} = +w(C)!
+\]
+Writing the cycle weight in $\mu_G(x;D)^2$ as $\bigl((-1)^{|C|}w(C)\bigr) + w(C)$ on every cycle $C$ and expanding the product over all cycle components of $H(m)$ by distinguishing the subset $\mathcal{C}\in\mathcal{P}_{\mathrm{cyc}}(G)$ of cycles that pick the $+w(C)$ term yields precisely~\eqref{eq:mu2-identity}.
+\end{proof}
+
+\begin{theorem}[$k=2$ Cycle-Packing M\"obius Inversion, SOS Representation, and All-Graphs Forest Dichotomy]\label{thm:forest-dichotomy}
+For every positively edge-weighted simple graph $G=(V,E,a)$ on $n$ vertices ($w_e=a_e^2$), every real diagonal potential $D=\diag(d_1,\dots,d_n)$, and every $\alpha\in\R$:
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Exact M\"obius Cycle-Packing Sum of Squares:}
+  \begin{equation}\label{eq:k2-sos}
+    \Phi_G^{(2;\,\alpha)}(x;D) = \sum_{\mathcal{C}\in\mathcal{P}_{\mathrm{cyc}}(G)} (\alpha-1)^{|\mathcal{C}|}\, w(\mathcal{C})\, \mu_{G\setminus V(\mathcal{C})}(x;D\big|_{G\setminus V(\mathcal{C})})^2.
+  \end{equation}
+  In particular, for $\Gamma=\SU(2)$ ($\alpha=2$) and $\Gamma=\SO(2)$ ($\alpha=3$),
+  \begin{align}
+    \Phi_G^{\SU(2)}(x;D) &= \sum_{\mathcal{C}\in\mathcal{P}_{\mathrm{cyc}}(G)} w(\mathcal{C})\, \mu_{G\setminus V(\mathcal{C})}(x;D\big|_{G\setminus V(\mathcal{C})})^2, \label{eq:su2-sos}\\
+    \Phi_G^{\SO(2)}(x;D) &= \sum_{\mathcal{C}\in\mathcal{P}_{\mathrm{cyc}}(G)} 2^{|\mathcal{C}|}\, w(\mathcal{C})\, \mu_{G\setminus V(\mathcal{C})}(x;D\big|_{G\setminus V(\mathcal{C})})^2. \label{eq:so2-sos}
+  \end{align}
+  \item[\emph{(b)}] \emph{Exact Real-Root Count Formula (All $\alpha>1$):} For every $\alpha>1$ (in particular $\SU(2)$ and $\SO(2)$), $\Phi_G^{(2;\,\alpha)}(x;D) \ge \mu_G(x;D)^2 \ge 0$ for all $x\in\R$, and the exact number of real roots of $\Phi_G^{(2;\,\alpha)}(x;D)$ counted with multiplicity is
+  \begin{equation}\label{eq:exact-real-count}
+    \#_{\R}\!\left(\Phi_G^{(2;\,\alpha)}(\cdot;D)\right)
+    = 2\,\deg\!\left(\gcd_{\mathcal{C}\in\mathcal{P}_{\mathrm{cyc}}(G)} \mu_{G\setminus V(\mathcal{C})}(\cdot; D\big|_{G\setminus V(\mathcal{C})})\right).
+  \end{equation}
+  \item[\emph{(c)}] \emph{All-Graphs Non-Abelian Forest Dichotomy and $2$-Factor Zero-Real-Root Theorem:} For every $\alpha>1$ (in particular $\Gamma\in\{\SU(2),\SO(2)\}$) and every $(G,a,D)$:
+  \begin{enumerate}
+    \item[\emph{(i)}] $\Phi_G^{(2;\,\alpha)}(x;D)$ is real-rooted \emph{if and only if $G$ is a forest} (acyclic).
+    \item[\emph{(ii)}] If $G$ contains a simple cycle of length $\ell\ge 3$, then $\Phi_G^{(2;\,\alpha)}(x;D)$ has at least $2\ell\ge 6$ strictly non-real roots.
+    \item[\emph{(iii)}] If $G$ admits a $2$-factor (a spanning disjoint union of cycles, e.g.\ any Hamiltonian graph such as $C_n$, $K_n$ for $n\ge 3$, the diamond $K_4-e$, or $K_3\cup K_3$), then $\Phi_G^{(2;\,\alpha)}(x;D) > 0$ everywhere on $\R$ and therefore has \emph{strictly zero real roots}.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} Apply Lemma~\ref{lem:mu2-identity} to every cycle-deleted induced subgraph $H = G\setminus V(\mathcal{C})$ inside the right-hand side of~\eqref{eq:k2-sos}:
+\begin{align*}
+  \sum_{\mathcal{C}\in\mathcal{P}_{\mathrm{cyc}}(G)} (\alpha-1)^{|\mathcal{C}|} w(\mathcal{C})\, \mu_{G\setminus V(\mathcal{C})}^2
+  &= \sum_{\mathcal{C}\in\mathcal{P}_{\mathrm{cyc}}(G)} (\alpha-1)^{|\mathcal{C}|} w(\mathcal{C}) \sum_{\mathcal{C}'\in\mathcal{P}_{\mathrm{cyc}}(G\setminus V(\mathcal{C}))} w(\mathcal{C}')\, \Phi_{G\setminus V(\mathcal{C}\sqcup\mathcal{C}')}^{\U(2)} \\
+  &= \sum_{\mathcal{D}\in\mathcal{P}_{\mathrm{cyc}}(G)} w(\mathcal{D})\,\Phi_{G\setminus V(\mathcal{D})}^{\U(2)} \sum_{\mathcal{C}\subseteq\mathcal{D}} (\alpha-1)^{|\mathcal{C}|}.
+\end{align*}
+By the binomial theorem, $\sum_{\mathcal{C}\subseteq\mathcal{D}}(\alpha-1)^{|\mathcal{C}|} = \sum_{j=0}^{|\mathcal{D}|}\binom{|\mathcal{D}|}{j}(\alpha-1)^j = \alpha^{|\mathcal{D}|}$ (equivalently, M\"obius inversion on the Boolean lattice of subsets of $\mathcal{D}$ gives $\sum_{j=0}^r \binom{r}{j}(-1)^j\alpha^{r-j}=(\alpha-1)^r$). Since $(-1)^2 a(C)^2 = w(C)$, this equals $\Phi_G^{(2;\,\alpha)}(x;D)$ from~\eqref{eq:baryonic-sachs}. Specializing $\alpha=2,3$ via Theorem~\ref{thm:baryonic-sachs}(b) gives~\eqref{eq:su2-sos}--\eqref{eq:so2-sos}.
+
+\textbf{(b)} Fix $\alpha>1$. Every coefficient $c_{\mathcal{C}}:=(\alpha-1)^{|\mathcal{C}|} w(\mathcal{C})$ in~\eqref{eq:k2-sos} is strictly positive, and the $\mathcal{C}=\emptyset$ term is $\mu_G(x;D)^2$. Thus $\Phi_G^{(2;\,\alpha)}(x;D)\ge \mu_G(x;D)^2\ge 0$ for all $x\in\R$. Let $g(x):=\gcd_{\mathcal{C}\in\mathcal{P}_{\mathrm{cyc}}(G)} \mu_{G\setminus V(\mathcal{C})}(x;D|_{G\setminus V(\mathcal{C})})$, and write $\mu_{G\setminus V(\mathcal{C})}(x;D) = g(x) q_{\mathcal{C}}(x)$ where $\gcd_{\mathcal{C}} q_{\mathcal{C}}(x) = 1$. Then
+\[
+  \Phi_G^{(2;\,\alpha)}(x;D) = g(x)^2 \sum_{\mathcal{C}\in\mathcal{P}_{\mathrm{cyc}}(G)} c_{\mathcal{C}}\, q_{\mathcal{C}}(x)^2.
+\]
+The second factor $Q(x):=\sum_{\mathcal{C}} c_{\mathcal{C}} q_{\mathcal{C}}(x)^2$ is strictly positive on $\R$: if $Q(x_0)=0$ for some $x_0\in\R$, positivity of all $c_{\mathcal{C}}$ would force $q_{\mathcal{C}}(x_0)=0$ for every $\mathcal{C}$, contradicting $\gcd_{\mathcal{C}} q_{\mathcal{C}} = 1$. Meanwhile, $g(x)$ divides $\mu_G(x;D)$, which is real-rooted by Heilmann--Lieb~\cite{HeilmannLieb1972}, so every root of $g(x)$ is real! Hence the real roots of $\Phi_G^{(2;\,\alpha)}(x;D)$ are precisely the roots of $g(x)^2$, counted with multiplicity, proving~\eqref{eq:exact-real-count}.
+
+\textbf{(c)} If $G$ is a forest, $\mathcal{P}_{\mathrm{cyc}}(G)=\{\emptyset\}$ so $\Phi_G^{(2;\,\alpha)}(x;D)=\mu_G(x;D)^2$, which is real-rooted. Conversely, if $G$ contains a simple cycle $C$ of length $\ell\ge 3$, then $\{C\}\in\mathcal{P}_{\mathrm{cyc}}(G)$, so $g(x)$ divides $\mu_{G\setminus V(C)}(x;D|_{G\setminus V(C)})$, whose degree is $n-\ell$. By~\eqref{eq:exact-real-count}, $\#_{\R}(\Phi_G^{(2;\,\alpha)})\le 2(n-\ell)$, leaving at least $2n - 2(n-\ell) = 2\ell\ge 6$ strictly non-real roots. Finally, if $G$ has a $2$-factor $\mathcal{C}_*\in\mathcal{P}_{\mathrm{cyc}}(G)$ with $V(\mathcal{C}_*)=V(G)$, then $\mu_{G\setminus V(\mathcal{C}_*)}\equiv 1$, so $g(x)\equiv 1$ and $\Phi_G^{(2;\,\alpha)}(x;D)\ge (\alpha-1)^{|\mathcal{C}_*|} w(\mathcal{C}_*) > 0$ on $\R$, yielding zero real roots.
+\end{proof}
+
+\begin{remark}[Independence of the real-root count from $\alpha>1$]
+Equation~\eqref{eq:exact-real-count} reveals a surprising rigidity: for any $(G,a,D)$, $\Phi_G^{\SU(2)}(x;D)$ and $\Phi_G^{\SO(2)}(x;D)$---indeed, $\Phi_G^{(2;\,\alpha)}(x;D)$ for \emph{every} $\alpha>1$---share the \emph{exact same} set of real roots with identical multiplicities!
+\end{remark}
+
+\section{The Unicyclic Real-Rootedness Window \texorpdfstring{$[-3,1]$}{[-3,1]} and Negative-\texorpdfstring{$\alpha$}{alpha} Breakdown}
+
+Theorem~\ref{thm:forest-dichotomy} shows that real-rootedness of $\Phi_G^{(2;\,\alpha)}(x;D)$ fails on every cyclic graph whenever $\alpha>1$. On the opposite side of the threshold $\alpha=1$, the situation is governed by the cycle rank (first Betti number) $\beta_1(G):=|E|-|V|+c(G)$.
+
+\begin{theorem}[Unicyclic Window ${[-3,1]}$ and Negative-$\alpha$ Breakdown at $\beta_1\ge 2$]\label{thm:unicyclic-window}
+\leavevmode
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{Unicyclic Real-Rootedness Window:} Let $G=(V,E,a)$ be any positively edge-weighted unicyclic graph ($\beta_1(G)=1$, unique cycle $C$) with arbitrary real diagonal potential $D$. Then for every $\alpha\in[-3,1]$, $\Phi_G^{(2;\,\alpha)}(x;D)$ is real-rooted. Moreover, the closed interval $[-3,1]$ is sharp on every cycle $C_\ell$ ($\ell\ge 3$): $\Phi_{C_\ell}^{(2;\,\alpha)}(x)$ has non-real roots for every $\alpha\notin[-3,1]$.
+  \item[\emph{(b)}] \emph{Negative-$\alpha$ Breakdown Beyond Unicyclic Graphs:} For graphs with $\beta_1(G)\ge 2$, real-rootedness fails for negative $\alpha\in[-3,0)$. Explicitly, for the unweighted complete graphs $K_4$ ($\beta_1=3$) and $K_6$ ($\beta_1=10$) with $D=0$:
+  \[
+    \#_{\R}\!\left(\Phi_{K_4}^{(2;\,-2)}\right) = 4 < 8, \qquad
+    \#_{\R}\!\left(\Phi_{K_6}^{(2;\,-1)}\right) = 8 < 12.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(a)} Because $G$ has a unique cycle $C$, $\mathcal{P}_{\mathrm{cyc}}(G)=\{\emptyset,\{C\}\}$, so Theorem~\ref{thm:forest-dichotomy}(a) reduces to
+\begin{equation}\label{eq:unicyclic-sos}
+  \Phi_G^{(2;\,\alpha)}(x;D) = \mu_G(x;D)^2 + (\alpha - 1)\,a(C)^2\,\mu_{G\setminus V(C)}(x;D\big|_{G\setminus V(C)})^2.
+\end{equation}
+For any $\alpha\in[-3,1]$, we have $1-\alpha\in[0,4]$, so there exists a real angle $\theta\in[0,\pi/2]$ satisfying $2\cos\theta = \sqrt{1-\alpha}$. Equip one edge of $C$ with the unimodular phase $e^{i\theta}$ (and its reverse with $e^{-i\theta}$) and all other edges with $1$, obtaining a Hermitian magnetic adjacency matrix $A_G^{e^{i\theta}}$. By Sachs's expansion for a unicyclic graph,
+\[
+  \det\!\left(xI_n - D - A_G^{e^{i\theta}}\right) = \mu_G(x;D) - (2\cos\theta)\,a(C)\,\mu_{G\setminus V(C)}(x;D\big|_{G\setminus V(C)}).
+\]
+Replacing $e^{i\theta}$ by $-e^{i\theta} = e^{i(\theta+\pi)}$ flips the sign of $2\cos\theta$, yielding the exact \emph{magnetic Hermitian factorization}
+\begin{equation}\label{eq:magnetic-fac}
+  \Phi_G^{(2;\,\alpha)}(x;D) = \det\!\left(xI_n - D - A_G^{e^{i\theta}}\right)\,\det\!\left(xI_n - D - A_G^{-e^{i\theta}}\right).
+\end{equation}
+Since both $D+A_G^{e^{i\theta}}$ and $D+A_G^{-e^{i\theta}}$ are $n\times n$ Hermitian matrices, every root of~\eqref{eq:magnetic-fac} is real!
+
+For sharpness on $C_\ell$, recall $\Phi_{C_\ell}^{(2;\,\alpha)}(x) = U_2(z/2) + \alpha = z^2 - (1-\alpha)$ with $z=2T_\ell(x/2)$. If $\alpha>1$, then $z^2=1-\alpha<0$ has purely imaginary roots; if $\alpha<-3$, then $z = \pm\sqrt{1-\alpha}$ satisfies $|z|>2$, and since $2T_\ell(x/2)\in[-2,2]$ for $x\in[-2,2]$ while $|2T_\ell(x/2)|$ is strictly monotone outside $[-2,2]$, the equation $2T_\ell(x/2)=z_0$ ($|z_0|>2$) has at most $2$ real solutions (whereas $\deg T_\ell = \ell\ge 3$), leaving at least $2(\ell-2)\ge 2$ non-real roots.
+
+\textbf{(b)} Direct exact computation via~\eqref{eq:k2-sos} and Sturm's theorem (verified in Section~\ref{sec:verification}) gives
+\begin{align*}
+  \Phi_{K_4}^{(2;\,-2)}(x) &= x^8 - 12x^6 + 42x^4 - 48x^2, \\
+  \Phi_{K_6}^{(2;\,-1)}(x) &= x^{12} - 30x^{10} + 315x^8 - 1420x^6 + 2625x^4 - 1674x^2 + 55,
+\end{align*}
+whose exact Sturm real-root counts (with multiplicity) are $4$ of $8$ ($4$ non-real) and $8$ of $12$ ($4$ non-real), respectively.
+\end{proof}
+
+\section{Exact Rational Spherical \texorpdfstring{$5$}{5}-Design Quadrature via \texorpdfstring{$2T\subset\SU(2)$}{2T in SU(2)}}
+
+Evaluating the Haar integral~\eqref{eq:def-phi} directly from its matrix definition on graphs with $\beta_1(G)\ge 2$ appears to require high-dimensional continuous Lie-group integration over $\Gamma^{\beta_1}$. For $k=2$, a finite exact rational quadrature eliminates continuous integration completely.
+
+Recall that $\SU(2)$ is isometric to the unit $3$-sphere $S^3\subset\R^4$ via the quaternion map
+\[
+  q = (q_0,q_1,q_2,q_3)\in S^3 \longmapsto U(q) := \begin{pmatrix} q_0 + i q_1 & q_2 + i q_3 \\ -q_2 + i q_3 & q_0 - i q_1 \end{pmatrix} \in \SU(2),
+\]
+pushing normalized surface measure on $S^3$ onto $\mathrm{Haar}(\SU(2))$. Inside $S^3$, the $24$ vertices of the regular $24$-cell---namely the $8$ coordinate permutations of $(\pm 1,0,0,0)$ together with the $16$ half-integer points $(\pm\frac{1}{2},\pm\frac{1}{2},\pm\frac{1}{2},\pm\frac{1}{2})$---form the \emph{binary tetrahedral group} $2T\subset\SU(2)$ of order $24$, all of whose matrix entries lie in $\frac{1}{2}\Z[i]\subset\Q(i)$~\cite{ConwaySloane1999}.
+
+\begin{theorem}[Exact Rational Spherical $5$-Design Quadrature for $k=2$]\label{thm:24cell}
+Let $G=(V,E,a)$ be any graph with rational edge weights $a_e\in\Q_{>0}$, rational diagonal potential $D\in\Q^{n\times n}$, and spanning forest $F\subseteq E$ (with $\beta_1=|E\setminus F|$). Fix $U_e=I_2$ for all $e\in F$. Then the exact Haar average~\eqref{eq:def-phi} equals the finite rational average
+\[
+  \Phi_G^{\Gamma}(x;D) = \frac{1}{|\Lambda|^{\beta_1}} \sum_{\{U_e\in\Lambda\}_{e\in E\setminus F}} \det\!\left(xI_{2n} - D\otimes I_2 - A_G^{\{U_e\}}\right),
+\]
+for each of the following finite exact rational matrix subgroups $\Lambda\subset\Gamma$:
+\begin{enumerate}
+  \item[\emph{(a)}] $\Lambda = 2T \subset \SU(2)$ ($|\Lambda|=24$, over $\Q(i)$);
+  \item[\emph{(b)}] $\Lambda = 2T \cup (i\cdot 2T) \subset \U(2)$ ($|\Lambda|=48$, over $\Q(i)$);
+  \item[\emph{(c)}] $\Lambda = C_4 = \{\pm I_2, \pm J\} \subset \SO(2)$ ($|\Lambda|=4$, over $\Q$, where $J=\bigl(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\bigr)$);
+  \item[\emph{(d)}] $\Lambda = D_4 = C_4 \cup \bigl(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr)C_4 \subset \Og(2)$ ($|\Lambda|=8$, over $\Q$).
+\end{enumerate}
+Moreover, the spherical design strength $t=5$ of $2T$ is sharp: $2T$ integrates all $126$ monomials of degree $\le 5$ on $S^3$ identically to Haar measure, while at degree $6$, $\E_{2T}[q_0^6]=\frac{3}{32}\neq \frac{5}{64}=\E_{S^3}[q_0^6]$.
+\end{theorem}
+
+\begin{proof}
+For any fixed edge $e=(u,v)$, the $2\times 2$ blocks $a_e U_e$ and $a_e U_e^*$ occupy exactly $2$ rows and $2$ columns each in $M = xI_{2n}-D\otimes I_2-A_G^{\{U_e\}}$. In the Leibniz expansion of $\det(M)$, at most $2$ entries from the block $a_e U_e$ and at most $2$ entries from the block $a_e U_e^*$ can appear in any single permutation term. Thus, holding all other links fixed, $\det(M)$ is a polynomial of total degree $\le 4$ in the matrix entries of $(U_e, U_e^*)$.
+\begin{enumerate}
+  \item[(a)] On $\SU(2)$, every entry of $U(q)$ and $U(q)^*$ is homogeneous linear in $q=(q_0,q_1,q_2,q_3)\in S^3$, so $\det(M)$ has total degree $\le 4$ in $q$. By classical spherical design theory~\cite{DelsarteGoethalsSeidel1977,ConwaySloane1999} (and verified directly by exact integer arithmetic in Lean~4, Theorems~30--33 of \texttt{GaugeBaryonic.lean}), the $24$-cell $2T$ is an exact spherical $5$-design on $S^3$: for all $a+b+c+d\le 5$, $\frac{1}{24}\sum_{q\in 2T} q_0^a q_1^b q_2^c q_3^d = \int_{S^3} q_0^a q_1^b q_2^c q_3^d\,d\sigma$. Hence averaging over $2T$ reproduces the $\SU(2)$ Haar integral identically edge by edge.
+  \item[(b)] Every $W\in\U(2)$ factors as $W = e^{i\varphi} U$ with $e^{i\varphi}\in\U(1)$ and $U\in\SU(2)$ (double cover, pushing $\mathrm{Haar}(\U(1))\times\mathrm{Haar}(\SU(2))$ onto $\mathrm{Haar}(\U(2))$). In $\det(M)$, the scalar phase $e^{i\varphi}$ enters with degree $\le 2$ in $e^{i\varphi}$ and $\le 2$ in $e^{-i\varphi}$, i.e.\ trigonometric frequencies $e^{im\varphi}$ with $|m|\le 2$. The $4$-element cyclic phase group $\{\pm 1, \pm i\}$ integrates $e^{im\varphi}$ exactly for all $|m|\le 3$, and since $-1\in 2T$, the product $\{\pm 1,\pm i\}\cdot 2T = 2T\cup(i\cdot 2T)$ has size $48$ and integrates $\U(2)$ exactly.
+  \item[(c)--(d)] On $\SO(2)$, every rotation $U(\theta) = \bigl(\begin{smallmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{smallmatrix}\bigr)$ is unitarily diagonalizable over $\C$ by a $\theta$-independent unitary $P$: $U(\theta)=P\diag(e^{i\theta},e^{-i\theta})P^*$. Conjugating $M$ by $I_n\otimes P$ leaves $\det(M)$ unchanged while replacing the link $(u,v)$ by $\diag(e^{i\theta},e^{-i\theta})$ and $(v,u)$ by $\diag(e^{-i\theta},e^{i\theta})$. In any Leibniz permutation term of $\det(M)$, the two diagonal entries of $(u,v)$ and $(v,u)$ can contribute a net power $e^{im\theta}$ with $m\in\{-2,-1,0,1,2\}$ (strictly $|m|\le 2$; the frequencies $\pm 4$ never occur because the two off-diagonal $2\times 2$ blocks are diagonal!). Since $C_4=\{\theta\in\{0,\frac{\pi}{2},\pi,\frac{3\pi}{2}\}\}$ integrates $e^{im\theta}$ identically to Haar measure for all $|m|\le 3$, averaging over $C_4$ reproduces $\SO(2)$ exactly. Appending the reflection $\diag(1,-1)$ covers $\Og^-(2)$ with equal weight, so $D_4$ integrates $\Og(2)$ identically. \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{Formal Lean 4.36.0 and Zero-Float SymPy Verification}\label{sec:verification}
+
+Every algebraic, spectral, combinatorial, and quadrature result in this paper is backed by a three-layer reproducible verification pipeline archived at \url{https://github.com/lluiseriksson/gauge-baryonic-graph-chasm}:
+
+\begin{enumerate}
+  \item \textbf{Standalone Lean~4.36.0 Formalization:} Files \path{lean/GaugeBaryonic.lean} and \path{lean/AuditAxioms.lean} contain $36$ non-trivial theorems compiled cleanly under \texttt{lean} with \texttt{-DwarningAsError=true}, zero Mathlib dependencies, zero \texttt{sorry}, and audited to depend exclusively on the core Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The formalization covers:
+  \begin{itemize}
+    \item Inductive Chebyshev identities for $U_k(z/2)$ and its rational homogenization \texttt{chebH}: boundary values $U_k(\pm 1)=(\pm 1)^k(k+1)$, parity, origin values, and the Cassini--Tur\'an identity $U_{k+1}^2 - U_k U_{k+2} = 1$ (Theorems~1--8);
+    \item The Symplectic $\Sp(m)$ sum-of-squares theorem for \emph{all} $m\in\N$ and \emph{all} rationals $z=p/q$ (\texttt{spSymbolH\_pos}), the exact boundary sum $6P_{2m}^{\Sp(m)}(2)=(m+1)(m+2)(2m+3)$, and closed formulas for $m=1,2,3$ (Theorems~9--15);
+    \item Strict rational positivity and exact SOS/discriminant factorizations for $\SU(2)$, $\SU(3)$ ($\Delta=-76<0$), $\SU(4)$, $\SU(6)$, $\SO(2)$, $\SO(3)$, $\SO(4)$, together with the Hermite wing-split identity and exact $1/3$ asymptotic sandwich $k-7\le 3R(k)\le k+4$ for~\eqref{eq:su-root-count} (Theorems~16--24);
+    \item Exact inductive proof of M\"obius binomial inversion $\sum_{j=0}^r \binom{r}{j}(-1)^j\alpha^{r-j}=(\alpha-1)^r$, the even/odd cycle discrepancy $+1$, SOS non-negativity and exact simultaneous-vanishing characterization \texttt{weightedSOS\_eq\_zero\_iff}, and the unicyclic magnetic factorization kernel (Theorems~25--29);
+    \item Exact integer verification of all $24$-cell $2T\subset\SU(2)$ spherical $5$-design moments up to degree $5$ (plus antipodal symmetry), exact $C_4\subset\SO(2)$ quadrature moments, and exact antidiagonal cardinality $k+1$ of complementary-minor blocks for $\SO(k)$ (Theorems~30--36).
+  \end{itemize}
+  \item \textbf{AST-Audited Zero-Float SymPy Suite:} Files \path{scripts/verify_gauge_baryonic.py} and \path{tests/test_gauge_baryonic.py} pass a self-audit via Python's \texttt{ast} module (flag \path{ZERO_FLOAT_AST_CLEAN}: zero float literals and zero \texttt{float}, \texttt{evalf}, \texttt{nroots}, \texttt{numpy}, or \texttt{scipy} calls), executing exact rational/symbolic and Sturm root-counting checks across all five main theorems (Table~\ref{tab:verification}).
+  \item \textbf{Continuous Integration:} A GitHub Actions workflow compiles all $36$ Lean~4.36.0 theorems with \texttt{-DwarningAsError=true}, runs the zero-float SymPy verifier, and executes the full \texttt{pytest} suite.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Summary of exact formal (Lean~4.36.0) and zero-float symbolic (SymPy + Sturm) verification scope.}
+\label{tab:verification}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llp{7.6cm}@{}}
+\toprule
+Result & Verification Artifact & Scope Covered \\
+\midrule
+Thm.~\ref{thm:baryonic-sachs} & \texttt{verify\_theorem\_2\_3} + Lean 35--36 & All $16$ $\SO(3)$ minor blocks ($20$ meson, $20$ baryon); weighted Paw+$D$ ($k\!=\!3$ Weyl); $K_3$+$D$ \& all $5$ $\beta_1\!=\!2$ graphs \\
+Thm.~\ref{thm:cycle-symbols} & \texttt{verify\_theorem\_3\_1} + Lean 1--24 & $\Sp(m)$ Weyl ($m\!\le\!3$) \& Andr\'eief ($m\!\le\!8$); $\Sp(2)$ Paw ($0/16$); $\SU(k)$ exact count \& gap ($k\!\le\!28$); $\SO(k),\Og^-(k)$ ($k\!\le\!12$) \\
+Thm.~\ref{thm:forest-dichotomy} & \texttt{verify\_theorem\_4\_2} + Lean 25--28 & All $30$ non-isomorphic cyclic graphs ($n\!\in\!\{3,4,5\}$); weighted Paw+$D$; $5$ connection Laplacians ($D=\deg$) \\
+Thm.~\ref{thm:unicyclic-window} & \texttt{verify\_theorem\_5\_1} + Lean 29 & Weighted Paw+$D$ magnetic factorization; $C_3,C_4$ sharpness; $K_4$ ($\alpha\!=\!-2$, $4/8$ real), $K_6$ ($\alpha\!=\!-1$, $8/12$ real); $\alpha\in[0,1]$ \\
+Thm.~\ref{thm:24cell} & \texttt{verify\_theorem\_6\_1} + Lean 30--34 & All $126$ $S^3$ monomials ($\deg\le 5$) on $2T$; $\deg 6$ sharpness \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{AI Assistance Disclosure.}
+Exploratory pattern discovery, Berezin--Grassmann cross-checks, LaTeX typesetting, and drafting of the Lean~4.36.0 and SymPy verification scripts were assisted by Google Antigravity. Every theorem statement, proof, formal Lean proof, and zero-float symbolic test was independently audited by the author and verified mechanically via Lean~4.36.0 (\texttt{-DwarningAsError=true}, core axioms only) and AST-audited SymPy Sturm arithmetic.
+
+\section{Open Problems}\label{sec:open-problems}
+
+We conclude with three concrete open problems motivated by our structural results and exact computational experiments:
+
+\begin{openproblem}[Universal Real-Rootedness in the Interpolating Regime $\alpha\in{[0,1]}$]
+By Hall--Puder--Sawin~\cite{HallPuderSawin2018}, $\Phi_G^{(2;\,0)}(x;D)=\Phi_G^{\U(2)}(x;D)$ is real-rooted for every $(G,a,D)$, and by Lemma~\ref{lem:mu2-identity}, $\Phi_G^{(2;\,1)}(x;D)=\mu_G(x;D)^2$ is likewise real-rooted for every $(G,a,D)$. Theorem~\ref{thm:unicyclic-window} proves real-rootedness on $[-3,1]$ for all unicyclic graphs while exhibiting failures at $\alpha=-2$ ($K_4$) and $\alpha=-1$ ($K_6$). By contrast, exact Sturm checks across $K_4$, $K_5$, $K_6$, and positively weighted graphs with arbitrary diagonal potentials $D$ found zero counterexamples anywhere in $\alpha\in[0,1]$. Is $\Phi_G^{(2;\,\alpha)}(x;D)$ unconditionally real-rooted for every positively weighted simple graph $G$, every real diagonal potential $D$, and every $\alpha\in[0,1]$?
+\end{openproblem}
+
+\begin{openproblem}[Higher-Rank Non-Abelian Forest Dichotomy and Symplectic Obstruction on General Graphs]
+Does the All-Graphs Forest Dichotomy (Theorem~\ref{thm:forest-dichotomy}(c)) extend to $\Phi_G^{\SU(k)}(x;D)$ and $\Phi_G^{\SO(k)}(x;D)$ for every $k\ge 3$, and to $\Phi_G^{\Sp(m)}(x;D)$ for every $m\ge 1$? Specifically, for $\Gamma=\Sp(m)$, does every graph $G$ containing at least one cycle fail real-rootedness, and does every graph admitting a $2$-factor (as well as certain cyclic graphs with pendant vertices, such as the paw graph for $\Sp(2)$) satisfy $\Phi_G^{\Sp(m)}(x;D)>0$ everywhere on $\R$?
+\end{openproblem}
+
+\begin{openproblem}[Double-Interlacing Between $\Phi_G^{\U(2)}(x;D)$ and $\mu_G(x;D)$ on Connected Graphs]
+Write the real roots of $\mu_G(x;D)$ in non-decreasing order as $\lambda_1\le\dots\le\lambda_n$ and those of $\Phi_G^{\U(2)}(x;D)$ as $\nu_1\le\dots\le\nu_{2n}$. Exact tests across $60$ positively weighted instances of $K_4$ and $K_5$ (with random rational weights and diagonal potentials $D$) as well as unweighted $K_6$ satisfy the \emph{exact double-interlacing inequalities}
+\[
+  \nu_1 \le \lambda_1 \le \nu_2 \le \nu_3 \le \lambda_2 \le \nu_4 \le \dots \le \nu_{2n-1} \le \lambda_n \le \nu_{2n},
+\]
+whereas the disconnected graph $K_3\cup K_3$ violates this ordering at its repeated eigenvalues! Does exact double-interlacing between $\Phi_G^{\U(2)}(x;D)$ and $\mu_G(x;D)$ hold for every \emph{connected} positively weighted graph $G$ and every real diagonal potential $D$ (and more generally, does a $k$-fold interlacing relation link $\Phi_G^{\U(k)}(x;D)$ to $\Phi_G^{\U(k-1)}(x;D)$)?
+\end{openproblem}
+
+\begin{thebibliography}{99}
+
+\bibitem{Andreief1883}
+C.~Andr\'eief,
+\emph{Note sur une relation entre les int\'egrales d\'efinies des produits des fonctions},
+M\'em.\ Soc.\ Sci.\ Bordeaux (3) \textbf{2} (1883), 1--14.
+
+\bibitem{Berezin1966}
+F.~A.~Berezin,
+\emph{The Method of Second Quantization},
+Pure and Applied Physics, Vol.~24, Academic Press, New York, 1966.
+
+\bibitem{BorceaBranden2009}
+J.~Borcea and P.~Br\"and\'en,
+\emph{The Lee--Yang and P\'olya--Schur programs. I. Linear operators preserving stability},
+Invent.\ Math.\ \textbf{177} (2009), 541--569.
+
+\bibitem{Bump2013}
+D.~Bump,
+\emph{Lie Groups}, 2nd ed.,
+Graduate Texts in Mathematics, Vol.~225, Springer, New York, 2013.
+
+\bibitem{CollinsSniady2006}
+B.~Collins and P.~\'Sniady,
+\emph{Integration with respect to the Haar measure on unitary, orthogonal and symplectic group},
+Comm.\ Math.\ Phys.\ \textbf{264} (2006), 773--795.
+
+\bibitem{ConwaySloane1999}
+J.~H.~Conway and N.~J.~A.~Sloane,
+\emph{Sphere Packings, Lattices and Groups}, 3rd ed.,
+Grundlehren der mathematischen Wissenschaften, Vol.~290, Springer, New York, 1999.
+
+\bibitem{DelsarteGoethalsSeidel1977}
+P.~Delsarte, J.~M.~Goethals, and J.~J.~Seidel,
+\emph{Spherical codes and designs},
+Geom.\ Dedicata \textbf{6} (1977), 363--388.
+
+\bibitem{Forrester2010}
+P.~J.~Forrester,
+\emph{Log-Gases and Random Matrices},
+London Mathematical Society Monographs, Vol.~34, Princeton University Press, Princeton, NJ, 2010.
+
+\bibitem{Godsil1993}
+C.~D.~Godsil,
+\emph{Algebraic Combinatorics},
+Chapman \& Hall, New York, 1993.
+
+\bibitem{GodsilGutman1981}
+C.~D.~Godsil and I.~Gutman,
+\emph{On the theory of the matching polynomial},
+J.\ Graph Theory \textbf{5} (1981), 137--144.
+
+\bibitem{HallPuderSawin2018}
+C.~Hall, D.~Puder, and W.~F.~Sawin,
+\emph{Ramanujan coverings of graphs},
+Adv.\ Math.\ \textbf{323} (2018), 367--410.
+
+\bibitem{HeilmannLieb1972}
+O.~J.~Heilmann and E.~H.~Lieb,
+\emph{Theory of monomer-dimer systems},
+Comm.\ Math.\ Phys.\ \textbf{25} (1972), 190--232.
+
+\bibitem{MarcusSpielmanSrivastava2015}
+A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava,
+\emph{Interlacing families I: Bipartite Ramanujan graphs of all degrees},
+Ann.\ of Math.\ (2) \textbf{182} (2015), 307--325.
+
+\bibitem{RossiWolff1984}
+P.~Rossi and U.~Wolff,
+\emph{Lattice QCD with fermions at strong coupling: A dimer system},
+Nuclear Phys.\ B \textbf{248} (1984), 105--122.
+
+\bibitem{Sachs1964}
+H.~Sachs,
+\emph{Beziehungen zwischen den in einem Graphen enthaltenen Kreisen und seinem charakteristischen Polynom},
+Publ.\ Math.\ Debrecen \textbf{11} (1964), 119--134.
+
+\bibitem{Szego1939}
+G.~Szeg\H{o},
+\emph{Orthogonal Polynomials},
+Amer.\ Math.\ Soc.\ Colloq.\ Publ., Vol.~23, Providence, RI, 1939.
+
+\bibitem{Weyl1939}
+H.~Weyl,
+\emph{The Classical Groups: Their Invariants and Representations},
+Princeton University Press, Princeton, NJ, 1939.
+
+\end{thebibliography}
+
+\end{document}

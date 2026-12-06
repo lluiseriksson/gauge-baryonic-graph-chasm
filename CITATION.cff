@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Baryonic Cycle Expansions, Symplectic Sum-of-Squares Obstructions, and the Non-Abelian Forest Dichotomy for Gauge-Averaged Graph Characteristic Polynomials"
+message: "If you use this software or formal verification suite, please cite the accompanying manuscript."
+type: software
+authors:
+  - family-names: Eriksson
+    given-names: Lluis
+    affiliation: "Independent Researcher, Östersund, Sweden"
+    email: editor@airr.science
+repository-code: "https://github.com/lluiseriksson/gauge-baryonic-graph-chasm"
+license: MIT
+year: 2026
+keywords:
+  - algebraic graph theory
+  - matching polynomials
+  - real-rooted polynomials
+  - compact Lie groups
+  - Berezin-Grassmann integration
+  - symplectic groups
+  - spherical 5-design
+  - Lean 4
