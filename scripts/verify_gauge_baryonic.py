@@ -218,7 +218,7 @@ def phi_baryonic_sachs(
     diag: Sequence[sp.Rational] | None = None,
     var: sp.Symbol = X,
 ) -> sp.Expr:
-    """Generalized Baryonic Sachs Expansion Phi_G^{(k; alpha)}(x; D) from Theorem 2.1(b)."""
+    """Generalized Baryonic Sachs Expansion Phi_G^{(k; alpha)}(x; D) from Theorem 2.3(b)."""
     total = sp.Integer(0)
     sign_k = (-1) ** k
     for used, prod_a, count in cycle_packings(n, edges):
@@ -405,7 +405,7 @@ def verify_theorem_2_3_one_link_and_baryonic_sachs() -> Dict[str, object]:
     """Verify Theorem 2.3 (and Lemma 2.1):
     (1) Exact SO(3) one-link Grassmann minor table across all 16 (r1, r2) blocks via S^3 -> SO(3).
     (2) Exact Weyl integration on weighted Paw graph at k = 3 for U(3), O(3), SU(3), SO(3).
-    (3) Exact k = 2 matrix averaging vs. Baryonic Sachs expansion on weighted K_3 + D and all 5 Betti-2 graphs.
+    (3) Exact k = 2 matrix averaging vs. Baryonic Sachs expansion on weighted K_3 + D and 5 representative beta_1 = 2 graphs.
     """
     # Part 1: Exact SO(3) one-link minor integral table
     q0, q1, q2, q3 = sp.symbols("q0 q1 q2 q3")
@@ -523,7 +523,7 @@ def verify_theorem_2_3_one_link_and_baryonic_sachs() -> Dict[str, object]:
     assert sp.expand(phi_paw_su3_weyl - phi_baryonic_sachs(4, paw_edges, 3, sp.Integer(2), paw_diag)) == 0
     assert sp.expand(phi_paw_so3_weyl - phi_baryonic_sachs(4, paw_edges, 3, sp.Integer(4), paw_diag)) == 0
 
-    # Part 3: Exact k = 2 direct matrix averaging vs. Baryonic Sachs on weighted K_3 + D and ALL 5 Betti-2 graphs
+    # Part 3: Exact k = 2 direct matrix averaging vs. Baryonic Sachs on weighted K_3 + D and 5 representative beta_1 = 2 graphs
     betti2_cases = [
         ("Weighted_K3_D", 3, [(0, 1, sp.Integer(2)), (1, 2, sp.Integer(3)), (0, 2, sp.Rational(1, 2))], [sp.Integer(1), sp.Integer(-1), sp.Integer(2)]),
         ("Diamond", 4, [(0, 1), (1, 2), (2, 3), (3, 0), (0, 2)], None),

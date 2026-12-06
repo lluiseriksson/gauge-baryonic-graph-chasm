@@ -219,6 +219,21 @@ theorem sp2_closed (z : Int) : spSymbol 2 z = z ^ 4 - z ^ 2 + 2 := by
 theorem sp3_closed (z : Int) : spSymbol 3 z = z ^ 6 - 3 * z ^ 4 + 3 * z ^ 2 + 2 := by
   simp only [spSymbol, chebU]; grind
 
+/-- Explicit 2x2 determinant `det((z I_2 - J_2)^2 + e_2 e_2^T)` equals `spSymbol 2 z`. -/
+theorem sp2_andreief_det (z : Int) :
+    (z ^ 2 + 1) * (z ^ 2 + 2) - (-2 * z) * (-2 * z) = spSymbol 2 z := by
+  rw [sp2_closed]; grind
+
+/-- Explicit 3x3 determinant `det((z I_3 - J_3)^2 + e_3 e_3^T)` equals `spSymbol 3 z`:
+    entries of `M = (z I_3 - J_3)^2 + e_3 e_3^T` are
+    `[[z^2+1, -2z, 1], [-2z, z^2+2, -2z], [1, -2z, z^2+2]]`. -/
+theorem sp3_andreief_det (z : Int) :
+    let a := z ^ 2 + 1
+    let b := z ^ 2 + 2
+    let c := -2 * z
+    a * (b * b - c * c) - c * (c * b - c * 1) + 1 * (c * c - b * 1) = spSymbol 3 z := by
+  rw [sp3_closed]; grind
+
 /-! ## Section 3: Exact SU(k) and SO(k) Cycle Symbol Positivity, Factorizations & Real-Root Formula -/
 
 /-- Homogenized `SU(k)` cycle symbol `q^k (U_k(p/(2q)) + 2 (-1)^k)`. -/
@@ -532,7 +547,7 @@ theorem weightedSOS_nonneg (terms : List (Int × Int))
     have hterm : 0 ≤ hd.1 * hd.2 ^ 2 := Int.mul_nonneg (by omega) (int_sq_nonneg hd.2)
     omega
 
-/-- Theorem 28: Exact SOS zero-locus characterization (core mechanism of Theorem 4.1(b)-(c)):
+/-- Theorem 28: Exact SOS zero-locus characterization (core mechanism of Theorem 4.2(b)-(c)):
     with strictly positive weights `w_i > 0`, `∑ w_i v_i^2 = 0` iff EVERY `v_i = 0`. -/
 theorem weightedSOS_eq_zero_iff (terms : List (Int × Int))
     (hw : ∀ p ∈ terms, 0 < p.1) :
@@ -622,12 +637,50 @@ theorem cell24_degree4_even_moments :
     sumCell24 (fun q => q.2.2.1 ^ 2 * q.2.2.2 ^ 2) = 16 := by
   decide
 
-/-- Theorem 33: Vanishing of all degree-4 odd-parity monomials (`q_i^3 q_j`, `q_i^2 q_j q_l`, `q_0 q_1 q_2 q_3`)
-    and antipodal invariance of `2T` (forcing all odd-degree moments, including degree 1, 3, 5, to vanish). -/
-theorem cell24_degree4_odd_and_antipodal :
-    sumCell24 (fun q => q.1 ^ 3 * q.2.1) = 0 ∧
-    sumCell24 (fun q => q.1 ^ 2 * q.2.1 * q.2.2.1) = 0 ∧
-    sumCell24 (fun q => q.1 * q.2.1 * q.2.2.1 * q.2.2.2) = 0 ∧
+/-- Exact integer `S^3` Haar moment numerator/denominator checker:
+    for scaled integer 24-cell (`||q||^2 = 4`), `E_{2T}[q0^a q1^b q2^c q3^d]` equals
+    `(sumCell24 ...) / (24 * 2^(a+b+c+d))`, while `E_{S^3}[q0^{2k0} q1^{2k1} q2^{2k2} q3^{2k3}]`
+    equals `((2k0)! (2k1)! (2k2)! (2k3)!) / ((K+1)! * 4^K * k0! k1! k2! k3!)` with `K = k0+k1+k2+k3`.
+    Checking cross-multiplied integer equality verifies all 126 monomials of degree ≤ 5! -/
+def factNat : Nat → Nat
+  | 0 => 1
+  | n + 1 => (n + 1) * factNat n
+
+def powInt (x : Int) : Nat → Int
+  | 0 => 1
+  | n + 1 => x * powInt x n
+
+def checkS3Monomial (a b c d : Nat) : Bool :=
+  let s := sumCell24 (fun q => powInt q.1 a * powInt q.2.1 b * powInt q.2.2.1 c * powInt q.2.2.2 d)
+  if a % 2 = 1 ∨ b % 2 = 1 ∨ c % 2 = 1 ∨ d % 2 = 1 then
+    s == 0
+  else
+    let k0 := a / 2
+    let k1 := b / 2
+    let k2 := c / 2
+    let k3 := d / 2
+    let K := k0 + k1 + k2 + k3
+    let haarNum : Int := (factNat a * factNat b * factNat c * factNat d : Nat)
+    let haarDen : Int := (factNat (K + 1) * (4 ^ K) * factNat k0 * factNat k1 * factNat k2 * factNat k3 : Nat)
+    let cellDen : Int := (24 * (2 ^ (a + b + c + d)) : Nat)
+    s * haarDen == haarNum * cellDen
+
+/-- All 126 exponent tuples `(a, b, c, d)` with `a + b + c + d ≤ 5`. -/
+def allDegLe5 : List (Nat × Nat × Nat × Nat) :=
+  (List.range 6).flatMap fun a =>
+    (List.range (6 - a)).flatMap fun b =>
+      (List.range (6 - a - b)).flatMap fun c =>
+        (List.range (6 - a - b - c)).map fun d => (a, b, c, d)
+
+set_option maxRecDepth 8192 in
+/-- Theorem 33: Exact verification in Lean of ALL 126 monomials of degree ≤ 5 on `2T ⊂ SU(2)`
+    matching exact `S^3` Haar moments, plus antipodal symmetry and exact degree-6 sharpness
+    (`E_{2T}[q_0^6] = 3/32 ≠ 5/64 = E_{S^3}[q_0^6]`). -/
+theorem cell24_all_126_spherical_5_design_and_deg6_sharp :
+    allDegLe5.length = 126 ∧
+    allDegLe5.all (fun t => checkS3Monomial t.1 t.2.1 t.2.2.1 t.2.2.2) = true ∧
+    checkS3Monomial 6 0 0 0 = false ∧
+    sumCell24 (fun q => powInt q.1 6) = 144 ∧
     cell24.all (fun q => cell24.contains (-q.1, -q.2.1, -q.2.2.1, -q.2.2.2)) = true := by
   decide
 

@@ -15,6 +15,8 @@ import GaugeBaryonic
 #print axioms GaugeBaryonic.sp1_closed
 #print axioms GaugeBaryonic.sp2_closed
 #print axioms GaugeBaryonic.sp3_closed
+#print axioms GaugeBaryonic.sp2_andreief_det
+#print axioms GaugeBaryonic.sp3_andreief_det
 #print axioms GaugeBaryonic.su2H_pos
 #print axioms GaugeBaryonic.su4H_pos
 #print axioms GaugeBaryonic.su6H_pos
@@ -32,7 +34,7 @@ import GaugeBaryonic
 #print axioms GaugeBaryonic.cell24_cardinality_and_norm
 #print axioms GaugeBaryonic.cell24_degree2_moments
 #print axioms GaugeBaryonic.cell24_degree4_even_moments
-#print axioms GaugeBaryonic.cell24_degree4_odd_and_antipodal
+#print axioms GaugeBaryonic.cell24_all_126_spherical_5_design_and_deg6_sharp
 #print axioms GaugeBaryonic.c4_trigonometric_moments
 #print axioms GaugeBaryonic.binom_pos_of_le
 #print axioms GaugeBaryonic.so_antidiagonal_count
